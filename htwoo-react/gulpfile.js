@@ -1,5 +1,5 @@
 /** dependency constants */
-const reactVer = ">=16 <=19.1.0";
+const reactVer = ">=16 <20";
 
 /** general nodejs imports */
 const fs = require("fs");
