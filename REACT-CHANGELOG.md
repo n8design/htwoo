@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 2.11.3 - 2026-Nov-30
+
+- HOOAccordion - the `header` property now accepts React elements as well as a string. It is still required, and does not accept `undefined` or `null`.
+- HOODropDown - fixed bug where the option list stayed open when clicking or tapping outside the component, and the item clicked or tapped still responded. An outside click or tap now only closes the list: the click is not passed on to the element underneath (including another HOODropDown, which takes a second click to open), and any type-ahead text that was not selected reverts to the current value.
+- HOODropDown - tabbing out of the component now closes the list, and takes a single Tab press as the arrow button and option list are no longer tab stops. Tabbing away from a focused option in the open list selects it. Otherwise, if type-ahead text has been entered, the first enabled option matching it is selected. If nothing is selected, the input shows the current value, including when `noOptionsChangeEvent` is set (a custom value is still only applied by pressing Enter).
+- HOODropDown - fixed bug where pressing Enter on a disabled option selected it.
+- HOODropDown - fixed bug where pressing Escape left unselected text in the input and, from an option, lost focus from the component. Escape now closes the list, moves focus to the input and shows the current value.
+
+## 2.11.2 - 2026-Nov-29
+
+- Build - Updated the `react` and `react-dom` peer dependency range from `>=16 <=19.1.0` to `>=16 <20`, so that React 19 releases after 19.1.0 are supported.
+
 ## 2.11.1 - 2026-Sep-30
 
 - HOOButton - The button element did not have a default type set and therefore when the button is inside a form it would default to type="submit", this also broke HOODropdown.

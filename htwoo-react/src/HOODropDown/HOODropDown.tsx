@@ -113,6 +113,9 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
   private _optionElements: HTMLLIElement[] = [];
   private _inputElement: React.RefObject<HTMLInputElement>;
   private _valueChanged: boolean = false;
+  private _ownerDocument: Document | undefined;
+  private _hasFilter: boolean = false;
+  private _tabbing: boolean = false;
 
   constructor(props: IHOODropDownProps) {
     super(props);
@@ -130,13 +133,84 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
     return true;
   }
 
+  public componentDidMount() {
+    // Capture phase, so an outside click can be stopped before it reaches whatever is underneath
+    this._ownerDocument = this._inputElement.current?.ownerDocument;
+    this._ownerDocument?.addEventListener("click", this._onDocumentClick, true);
+  }
+
   public componentDidUpdate() {
+    // A selection, Escape, an outside click and a new value all end in one of these states, which finishes any filter
+    if (this.state.ddState === DDState.Initial || this.state.ddState === DDState.Closed) {
+      this._hasFilter = false;
+    }
     if (this._valueChanged) {
       this._valueChanged = false;
       this.setState({ currentValue: this.props.value, ddState: DDState.Initial }, () => {
         this._doFilter();
       });
     }
+  }
+
+  public componentWillUnmount() {
+    this._ownerDocument?.removeEventListener("click", this._onDocumentClick, true);
+  }
+
+  private _onDocumentClick = (event: MouseEvent) => {
+    try {
+      const root = this._inputElement.current?.parentElement;
+      // composedPath, unlike event.target, still works when the component is inside a shadow root
+      if (!this.state.open || !root || event.composedPath().includes(root)) { return; }
+      // detail is 0 for keyboard and script generated clicks, which are allowed through
+      if (event.detail > 0) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      this._dismiss();
+    } catch (err) {
+      console.error(`${this.LOG_SOURCE} (_onDocumentClick) - ${err}`);
+    }
+  }
+
+  // Close the list and show the selected value again, discarding any typed filter text
+  private _dismiss = () => {
+    // Use the props passed to the updater, as onChange may have just given us a new value
+    this.setState((_state, props) => ({ open: false, ddState: DDState.Initial, currentValue: props.value }), this._doFilter);
+  }
+
+  private _keyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    this.props.rootElementAttributes?.onKeyDown?.(event);
+    // Tab combined with Ctrl, Alt or Meta switches tabs or windows rather than moving to another control
+    this._tabbing = event.key === "Tab" && !event.ctrlKey && !event.altKey && !event.metaKey;
+  }
+
+  private _blur = (event: React.FocusEvent<HTMLDivElement>) => {
+    try {
+      this.props.rootElementAttributes?.onBlur?.(event);
+      const tabbing = this._tabbing;
+      this._tabbing = false;
+      // Only handle tabbing out of the component. Clicks elsewhere are handled by _onDocumentClick
+      if (!tabbing || this.props.disabled || event.currentTarget.contains(event.relatedTarget as Node)) { return; }
+      this._selectOnTab(event.target);
+      this._dismiss();
+    } catch (err) {
+      console.error(`${this.LOG_SOURCE} (_blur) - ${err}`);
+    }
+  }
+
+  // Select the option being tabbed away from. Otherwise, if there is a filter, select the first match
+  private _selectOnTab = (focused: Element) => {
+    // _doFilter hides the options which don't match the filter
+    const matches = this._optionElements.filter((o) => o && o.style.display !== "none" && !this._isDisabledOption(o));
+    const option = matches.find((o) => o === focused) || (this._hasFilter ? matches[0] : undefined);
+    const value = option?.dataset.value;
+    if (value != null && value != this.props.value) {
+      this._onChange(value);
+    }
+  }
+
+  private _isDisabledOption = (element: Element) => {
+    return element.tagName === "LI" && element.getAttribute("aria-disabled") === "true";
   }
 
   private _onChange = (newValue: string | number) => {
@@ -191,6 +265,7 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
         // if state = closed, doFilter and set state to filtered
         ddState = DDState.Filtered;
       }
+      this._hasFilter = e.currentTarget.value.length > 0;
       this.setState({ currentValue: e.currentTarget.value, ddState, open }, () => {
         this._doFilter();
       });
@@ -203,6 +278,7 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
     try {
       if (this.props.disabled) { return; }
       const focus = document.activeElement as Element;
+      if (this._isDisabledOption(focus)) { return; }
       let ddState = this.state.ddState;
       let open = this.state.open;
       switch (this.state.ddState) {
@@ -248,6 +324,7 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
   }
 
   private _keyUp = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    this._tabbing = false;
     if (this.props.disabled) { return; }
     const focus = document.activeElement as Element;
     const key = event.key;
@@ -257,6 +334,7 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
     try {
       switch (key) {
         case 'Enter':
+          if (this._isDisabledOption(focus)) { return; }
           if (this.state.ddState === DDState.Initial) {
             // if state = initial, toggleOpen and set state to opened
             open = true;
@@ -304,11 +382,13 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
           break;
         case 'Escape':
           // if state = initial, do nothing
-          // if state = opened or filtered, set state to initial
+          // if state = opened or filtered, move focus to the input, close and set state to initial
           // if state = closed, do nothing
           if (this.state.ddState === DDState.Open || this.state.ddState === DDState.Filtered) {
-            open = false;
-            ddState = DDState.Initial;
+            // Move focus first, as an option loses focus altogether once the list is hidden
+            this._inputElement.current?.focus();
+            this._dismiss();
+            return;
           }
           break;
         case 'ArrowDown':
@@ -474,6 +554,8 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
           aria-expanded={expanded}
           onClick={this._toggleDropdown}
           onKeyUp={this._keyUp}
+          onKeyDown={this._keyDown}
+          onBlur={this._blur}
           className={className}
         >
           <div id={`${this._dropdownId}-status`}
@@ -496,10 +578,12 @@ export default class HOODropDown extends React.Component<IHOODropDownProps, IHOO
             onBlur={this.props.onBlur}
             readOnly={(this.props.containsTypeAhead == null || this.props.readonly) ? true : false}
           />
-          <HOOButton type={HOOButtonType.Icon} disabled={this.props.disabled || false} >
+          {/* The button and list are not tab stops (browsers can make a scrolling list one), so one Tab leaves the component */}
+          <HOOButton type={HOOButtonType.Icon} disabled={this.props.disabled || false} rootElementAttributes={{ tabIndex: -1 }}>
             <HOOIcon iconName="hoo-icon-arrow-down" />
           </HOOButton>
           <ul role="listbox"
+            tabIndex={-1}
             {...this.props.ulElementAttributes}
             className={ulClassName}>
             {this.props.options && this.props.options.map((g: IHOODropDownGroup | IHOODropDownItem) => {
