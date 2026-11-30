@@ -5,9 +5,9 @@ import { isEqual } from "../common/Common";
 
 export interface IHOOAccordionProps extends IHOOStandardProps {
   /**
-   * Accordion item header text.
+   * Accordion item header: text or React elements.
   */
-  header: string;
+  header: NonNullable<React.ReactNode>;
   /**
    * (Optional) Icon Name for the icon to be rendered in the header
   */
