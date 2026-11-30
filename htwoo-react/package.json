@@ -73,7 +73,7 @@
     "gulp-sourcemaps": "^3.0.0",
     "gulp-typescript": "^5.0.1",
     "rimraf": "6.x",
-    "storybook": "^8.4.6",
+    "storybook": "^8.6.19",
     "typescript": "5.x"
   }
 }
