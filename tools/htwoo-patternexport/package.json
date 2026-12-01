@@ -50,7 +50,7 @@
   "dependencies": {
     "js-yaml": "^4.1.1",
     "chalk": "^5.6.2",
-    "glob": "^13.0.0"
+    "glob": "^14.0.6"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
