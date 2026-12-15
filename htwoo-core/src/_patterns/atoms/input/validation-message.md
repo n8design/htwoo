@@ -145,13 +145,12 @@ The component consists of:
 
 ## Dynamic ID Generation
 
-The component uses `getLastNumericId` helper to generate unique IDs:
+The component builds its id with the `getLastId` helper, the same helper the input uses in its
+`aria-describedby`, so the input's reference points at this element:
 
 ```handlebars
-{{#if errorRef}}id="{{ errorRef }}-{{ getLastNumericId }}"{{/if}}
+{{#if errorRef}}id="{{ errorRef }}-{{ getLastId }}"{{/if}}
 ```
-
-This ensures multiple validation messages have unique identifiers for proper ARIA relationships.
 
 ## Browser Support
 
