@@ -20,7 +20,7 @@ describe('Table component', () => {
   // Mock the table initialization function based on source
   function initTableMock(): TableComponent {
     const table = document.querySelector('.hoo-table') as HTMLTableElement;
-    const collapsibleRows = table.querySelectorAll('tr.collapsable') as NodeListOf<HTMLTableRowElement>;
+    const collapsibleRows = table.querySelectorAll('tr.collapsible') as NodeListOf<HTMLTableRowElement>;
     const sectionRows = table.querySelectorAll('tr[data-section]') as NodeListOf<HTMLTableRowElement>;
 
     // Add click handlers to collapsible rows
@@ -70,7 +70,7 @@ describe('Table component', () => {
 
   beforeEach(() => {
     document.body.innerHTML = `
-      <table class="hoo-table is-collapsable">
+      <table class="hoo-table is-collapsible">
         <thead>
           <tr>
             <th>Name</th>
@@ -79,11 +79,11 @@ describe('Table component', () => {
           </tr>
         </thead>
         <tbody>
-          <tr class="collapsable" data-sectionheader="all" aria-expanded="false">
+          <tr class="collapsible" data-sectionheader="all" aria-expanded="false">
             <td>Expand All</td>
             <td colspan="2">Click to expand/collapse all sections</td>
           </tr>
-          <tr class="collapsable" data-sectionheader="sales" aria-expanded="false">
+          <tr class="collapsible" data-sectionheader="sales" aria-expanded="false">
             <td>Sales Department</td>
             <td>Sales</td>
             <td>Department Header</td>
@@ -98,7 +98,7 @@ describe('Table component', () => {
             <td>Sales</td>
             <td>Sales Representative</td>
           </tr>
-          <tr class="collapsable" data-sectionheader="engineering" aria-expanded="false">
+          <tr class="collapsible" data-sectionheader="engineering" aria-expanded="false">
             <td>Engineering Department</td>
             <td>Engineering</td>
             <td>Department Header</td>
@@ -119,14 +119,14 @@ describe('Table component', () => {
     expect(mockTableComponent.table).toBeDefined();
     expect(mockTableComponent.table).toBeInstanceOf(HTMLTableElement);
     expect(mockTableComponent.table.classList.contains('hoo-table')).toBe(true);
-    expect(mockTableComponent.table.classList.contains('is-collapsable')).toBe(true);
+    expect(mockTableComponent.table.classList.contains('is-collapsible')).toBe(true);
   });
 
   test('should identify collapsible rows', () => {
     expect(mockTableComponent.collapsibleRows.length).toBe(3);
     
     mockTableComponent.collapsibleRows.forEach(row => {
-      expect(row.classList.contains('collapsable')).toBe(true);
+      expect(row.classList.contains('collapsible')).toBe(true);
       expect(row.hasAttribute('data-sectionheader')).toBe(true);
       expect(row.getAttribute('aria-expanded')).toBe('false');
     });
@@ -211,7 +211,7 @@ describe('Table component', () => {
     expandAllRow.click();
 
     // All section headers should be collapsed
-    const allSectionRows = document.querySelectorAll('tbody tr.collapsable:not([data-sectionheader="all"])') as NodeListOf<HTMLTableRowElement>;
+    const allSectionRows = document.querySelectorAll('tbody tr.collapsible:not([data-sectionheader="all"])') as NodeListOf<HTMLTableRowElement>;
     allSectionRows.forEach(row => {
       expect(row.getAttribute('aria-expanded')).toBe('false');
     });
@@ -311,10 +311,10 @@ describe('Table component', () => {
     `;
 
     const regularTable = document.querySelector('.hoo-table') as HTMLTableElement;
-    const collapsibleRows = regularTable.querySelectorAll('.collapsable');
+    const collapsibleRows = regularTable.querySelectorAll('.collapsible');
 
     expect(regularTable).toBeDefined();
     expect(collapsibleRows.length).toBe(0);
-    expect(regularTable.classList.contains('is-collapsable')).toBe(false);
+    expect(regularTable.classList.contains('is-collapsible')).toBe(false);
   });
 });

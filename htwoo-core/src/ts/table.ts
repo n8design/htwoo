@@ -51,7 +51,7 @@ const collapseAndExpand = (event: Event): void => {
   }
 
   if (section === "all") {
-    const subSection = document.querySelectorAll("tbody tr.collapsable");
+    const subSection = document.querySelectorAll("tbody tr.collapsible");
     
     if (parentRow.getAttribute('aria-expanded') === "true") {
       for (let i = 0; i < subSection.length; i++) {
@@ -73,10 +73,10 @@ const collapseAndExpand = (event: Event): void => {
  * Initialize collapsible functionality for tables
  */
 const initCollapsability = (): void => {
-  const collapseTables = document.querySelectorAll('.hoo-table.is-collapsable');
+  const collapseTables = document.querySelectorAll('.hoo-table.is-collapsible');
   
   collapseTables.forEach(table => {
-    const collapseRows = table.querySelectorAll('.collapsable');
+    const collapseRows = table.querySelectorAll('.collapsible');
     
     collapseRows.forEach(tableRow => {
       tableRow.addEventListener('click', collapseAndExpand);

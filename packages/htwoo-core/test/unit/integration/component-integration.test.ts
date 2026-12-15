@@ -54,7 +54,7 @@ describe('Component Integration Tests', () => {
       </div>
 
       <!-- Table Component -->
-      <table class="hoo-table is-collapsable">
+      <table class="hoo-table is-collapsible">
         <thead>
           <tr>
             <th>Name</th>
@@ -62,7 +62,7 @@ describe('Component Integration Tests', () => {
           </tr>
         </thead>
         <tbody>
-          <tr class="collapsable" data-sectionheader="active" aria-expanded="false">
+          <tr class="collapsible" data-sectionheader="active" aria-expanded="false">
             <td>Active Items</td>
             <td>Section Header</td>
           </tr>
@@ -199,9 +199,9 @@ describe('Component Integration Tests', () => {
         </ul>
       </div>
       
-      <table class="hoo-table is-collapsable" id="table-2">
+      <table class="hoo-table is-collapsible" id="table-2">
         <tbody>
-          <tr class="collapsable" data-sectionheader="test">
+          <tr class="collapsible" data-sectionheader="test">
             <td>Test Section</td>
           </tr>
         </tbody>
@@ -262,7 +262,7 @@ describe('Component Integration Tests', () => {
     });
 
     // Check table ARIA attributes
-    const collapsibleRow = document.querySelector('.collapsable');
+    const collapsibleRow = document.querySelector('.collapsible');
     expect(collapsibleRow?.getAttribute('aria-expanded')).toBe('false');
   });
 

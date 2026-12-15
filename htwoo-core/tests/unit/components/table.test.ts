@@ -7,7 +7,7 @@ describe('Table component', () => {
   beforeEach(() => {
     // Reset the DOM
     document.body.innerHTML = `
-      <table class="hoo-table is-collapsable">
+      <table class="hoo-table is-collapsible">
         <thead>
           <tr>
             <th>Column 1</th>
@@ -16,7 +16,7 @@ describe('Table component', () => {
           </tr>
         </thead>
         <tbody>
-          <tr data-sectionheader="section1" aria-expanded="false" class="collapsable">
+          <tr data-sectionheader="section1" aria-expanded="false" class="collapsible">
             <td>
               <button class="hoo-button-icon">
                 <span class="hoo-button-icon-label">Expand/Collapse</span>
@@ -38,7 +38,7 @@ describe('Table component', () => {
             <td>More Data</td>
           </tr>
           
-          <tr data-sectionheader="section2" aria-expanded="false" class="collapsable">
+          <tr data-sectionheader="section2" aria-expanded="false" class="collapsible">
             <td>
               <button class="hoo-button-icon">
                 <span class="hoo-button-icon-label">Expand/Collapse</span>
@@ -82,7 +82,7 @@ describe('Table component', () => {
       initTables();
       
       // Verify event listeners are set up by simulating a click event
-      const table = document.querySelector('.hoo-table.is-collapsable') as HTMLTableElement;
+      const table = document.querySelector('.hoo-table.is-collapsible') as HTMLTableElement;
       expect(table).not.toBeNull();
     });
 
