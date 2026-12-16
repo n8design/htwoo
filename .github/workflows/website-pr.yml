@@ -1,0 +1,70 @@
+# Checks a pull request that changes the website: builds htwoo.io as deploy.yml does, without deploying it.
+# pd build stops on a broken link or an accessibility error, and pd audit on a defect in the website's
+# components, so either fails the check. The built site is uploaded for a look.
+name: Website check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      # website/** includes the theme submodule's pointer, website/theme.
+      - "website/**"
+      - ".gitmodules"
+      - ".github/workflows/website-pr.yml"
+
+concurrency:
+  group: website-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+          # The full history: pd build reads each page's dates from git and refuses a shallow clone.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            website/package-lock.json
+
+      - name: Install the workspace
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the hTWOo Core style guide
+        run: npm run pl:publish-docs -w htwoo-core
+
+      - name: Build the hTWOo React Storybook
+        run: npm run build-storybook -w htwoo-react
+
+      - name: Install the website
+        working-directory: website
+        run: npm ci --no-audit --no-fund
+
+      - name: Build the website
+        working-directory: website
+        env:
+          # Built for htwoo.io, as the deploy builds it.
+          SITE_URL: https://htwoo.io/
+        run: npm run build
+
+      - name: Audit the website
+        working-directory: website
+        run: npx pd audit
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: website-site
+          path: website/site
+          if-no-files-found: ignore
+          retention-days: 7
