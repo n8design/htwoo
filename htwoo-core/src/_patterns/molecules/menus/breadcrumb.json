@@ -19,5 +19,6 @@
             "text": "Item 4",
             "link": "#"
         }
-    ]
+    ],
+    "separatorIcon": "icon-arrow-right"
 }
