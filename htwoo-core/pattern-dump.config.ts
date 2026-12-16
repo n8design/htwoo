@@ -10,9 +10,19 @@ export default defineConfig({
   outDir: "./pd-dist",
   dataDir: "./src/_data",
   helpers: "./helpers/hbs",
-  // Pattern Lab's previews load style.css and pattern-scaffolding.css; the whole tree is global, as there.
-  styles: { strategy: "parallel", dir: "./src/styles", entry: ["style.scss", "pattern-scaffolding.scss"] },
+  // The layers: htwoo.scss is the components, htwoo-document.scss the page's body rule, 00-base/colors the :root
+  // defaults every theme builds on, the form samples' own styles (not part of htwoo.scss), and pattern-scaffolding.scss
+  // the workbench's demo styles. The whole tree stays one global layer, as Pattern Lab's single stylesheet was:
+  // htwoo's rules rely on their source order, and component stylesheets loaded after the base would change it.
+  styles: {
+    strategy: "parallel",
+    dir: "./src/styles",
+    entry: ["htwoo.scss", "htwoo-document.scss", "00-base/colors/_index.scss", "03-organism/form-sample/_index.scss", "pattern-scaffolding.scss"],
+  },
   documentBase: ["."],
+  // The themes, switched as a stylesheet: each one sets the colour properties on :root. Teal is htwoo's default,
+  // SharePoint's default theme.
+  themes: { dir: "./themes", default: "teal", switch: "stylesheet" },
   assets: { strategy: "central", dir: ["./src/images"] },
   // htwoo's behaviour (tables, pivots, menus, select, file upload, dialogs) in every preview: main.ts imports the
   // other modules and wires them up once the page has loaded.
