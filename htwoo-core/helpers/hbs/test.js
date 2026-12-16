@@ -1,23 +1,9 @@
 "use strict";
 
-let lastId = ``;
-let lastIdClean = -1;
-
 module.exports = function (Handlebars) {
 
   Handlebars.registerHelper('test', function () {
     return 'This is a test helper';
-  });
-
-  Handlebars.registerHelper('ifCond', function (v1, operator, v2, options) {
-    switch (operator) {
-      case '&&':
-        return (v1 && v2) ? options.fn(this) : options.inverse(this);
-      case '||':
-        return (v1 || v2) ? options.fn(this) : options.inverse(this);
-      default:
-        return options.inverse(this);
-    }
   });
 
   Handlebars.registerHelper('getJsonContext', function (data, options) {
@@ -28,29 +14,11 @@ module.exports = function (Handlebars) {
     // console.debug(context)
     return JSON.stringify(context);
   });
-  Handlebars.registerHelper('isdefined', function (value) {
-    return value !== undefined;
-  });
-  Handlebars.registerHelper('getId', function (value) {
-    lastId = `${value}-${Math.floor(Math.random(100) * 100)}`;
-    lastIdClean = parseInt(lastId.split('-').pop());
-    return lastId;
-  });
-  Handlebars.registerHelper('getLastId', function (value) {
-    return lastId;
-  });
 
   Handlebars.registerHelper('default', function(value, defaultValue) {
     return value != null ? value : defaultValue;
   });
 
-  Handlebars.registerHelper('defaultValue', function(value, defaultValue) {
-    return value != null ? value : defaultValue;
-  });
-
-  Handlebars.registerHelper('getLastNumericId', function (value) {
-    return lastIdClean;
-  });
   
   Handlebars.registerHelper('avatar', function(options) {
     // If this context already has avatar properties, use them
@@ -217,10 +185,6 @@ module.exports = function (Handlebars) {
       result += options.fn(baseData);
     }
     return result;
-  });
-
-  Handlebars.registerHelper('lt', function (a, b) {
-    return a < b;
   });
 
   // Helper to create splash card with different image and optional overrides
