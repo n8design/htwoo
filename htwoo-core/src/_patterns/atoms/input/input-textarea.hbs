@@ -1,1 +1,1 @@
-<textarea class="hoo-input-text" {{#if (getLastId)}}id="{{ getLastId }}" {{/if}} {{#ifCond descRef '||' errorRef}} aria-describedby="{{#if descRef}}{{descRef}}-{{getLastId}}{{/if}} {{#if errorRef}}{{errorRef}}-{{ getLastId }}{{/if}}"{{/ifCond}} {{{ html-props }}}></textarea>
+<textarea class="hoo-input-text" id="{{id "input"}}" {{#ifCond descRef '||' errorRef}} aria-describedby="{{#if descRef}}{{descRef}}-{{id "input"}}{{/if}} {{#if errorRef}}{{errorRef}}-{{id "input"}}{{/if}}"{{/ifCond}} {{{ html-props }}}></textarea>

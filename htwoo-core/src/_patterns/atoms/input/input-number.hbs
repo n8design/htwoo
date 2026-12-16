@@ -2,6 +2,6 @@
 <input class="hoo-input-text" type="number" min="{{ min }}" max="{{ max }}" {{#if disabled}} disabled="{{ disabled }}"
     aria-disabled="{{ disabled }}" {{/if}} {{#if readonly}} readonly="{{ readonly }}" {{/if}} {{#ifCond descRef '||'
     errorRef}}
-    aria-describedby="{{#if descRef}}{{descRef}}-{{getLastId}}{{/if}} {{#if errorRef}}{{errorRef}}-{{ getLastId }}{{/if}}"
+    aria-describedby="{{#if descRef}}{{descRef}}-{{id "input"}}{{/if}} {{#if errorRef}}{{errorRef}}-{{id "input"}}{{/if}}"
     {{/ifCond}} {{{ html-props }}}>
 {{/input.number}}

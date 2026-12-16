@@ -137,11 +137,11 @@ The component consists of:
 
 ## Dynamic ID Generation
 
-The component builds its id with the `getLastId` helper, the same helper the input uses in its
-`aria-describedby`, so the input's reference points at this element:
+The component builds its id with `{{id "input"}}`, the same id the input uses in its `aria-describedby`, so
+the input's reference points at this element:
 
 ```handlebars
-{{#if descRef}}id="{{ descRef }}-{{ getLastId }}"{{/if}}
+{{#if descRef}}id="{{ descRef }}-{{id "input"}}"{{/if}}
 ```
 
 ## Integration Examples

@@ -3,15 +3,15 @@
     <fieldset id="issue-verification" class="hoo-fieldset no-outline">
         <div class="hoo-field" role="group">
             {{#assigned-to}}
-            {{> atoms-label }}
-            {{> atoms-input-text }}
-            {{> atoms-input-description }}
+            {{> atoms-label base="assigned-to" }}
+            {{> atoms-input-text base="assigned-to" }}
+            {{> atoms-input-description base="assigned-to" }}
             {{/assigned-to}}
         </div>
         <div class="hoo-field" role="group">
             {{#verification-date}}
-            {{> atoms-label }}
-            {{> atoms-input-datetime-local }}
+            {{> atoms-label base="verification-date" }}
+            {{> atoms-input-datetime-local base="verification-date" }}
             {{/verification-date}}
         </div>
         {{!-- <div class="hoo-field" role="group">
@@ -22,16 +22,16 @@
         </div> --}}
         <div class="hoo-field" role="group">
             {{#comments}}
-            {{> atoms-label }}
-            {{> atoms-input-description }}
-            {{> atoms-input-textarea }}
+            {{> atoms-label base="comments" }}
+            {{> atoms-input-description base="comments" }}
+            {{> atoms-input-textarea base="comments" }}
             {{/comments}}
         </div>
         <div class="hoo-field" role="group">
             {{#estimate-time-to-resolve}}
-            {{> atoms-label }}
-            {{> atoms-input-text-suffixed }}
-            {{> atoms-input-description }}
+            {{> atoms-label base="estimate-time-to-resolve" }}
+            {{> atoms-input-text-suffixed base="estimate-time-to-resolve" }}
+            {{> atoms-input-description base="estimate-time-to-resolve" }}
             {{/estimate-time-to-resolve}}
         </div>
         <div class="actions">
