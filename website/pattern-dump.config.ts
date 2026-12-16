@@ -40,17 +40,16 @@ export default defineConfig({
     mounts: [
       { from: "../docs/htwoo-core", to: "/htwoo-core/" },
       { from: "../docs/htwoo-react", to: "/htwoo-react/" },
-      // The component docs as the Hugo site built them, with the files their pages load (frozen/README.md).
+      // The files the Hugo site's component pages loaded (frozen/README.md); the pages themselves are gone.
       // One mount per folder: two mounts can't share a route, and the theme's files have `/`.
-      // In the sitemap, as on the Hugo site; Pattern Lab's and Storybook's pages weren't.
-      { from: "./frozen/components", to: "/components/", sitemap: true },
-      { from: "./frozen/htwoo-components", to: "/htwoo-components/" },
       { from: "./frozen/assets/css", to: "/assets/css/" },
       { from: "./frozen/js", to: "/js/" },
       { from: "./frozen/images", to: "/images/" },
       // PD-WORKAROUND: F-49. Redirect pages for old URLs ending in .html, which redirectFrom can't take
       // (legacy/README.md).
       { from: "./legacy/how-to", to: "/how-to/" },
+      // Five URLs of the removed component pages, redirected to the pattern in hTWOo Core; the rest are 404.
+      { from: "./legacy/components", to: "/components/" },
       // The favicons, the web manifest and the font provider's stylesheet, at the root.
       { from: "./theme/site-root", to: "/" },
     ],
