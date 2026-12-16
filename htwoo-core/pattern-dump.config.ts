@@ -14,5 +14,9 @@ export default defineConfig({
   styles: { strategy: "parallel", dir: "./src/styles", entry: ["style.scss", "pattern-scaffolding.scss"] },
   documentBase: ["."],
   assets: { strategy: "central", dir: ["./src/images"] },
+  // htwoo's behaviour (tables, pivots, menus, select, file upload, dialogs) in every preview: main.ts imports the
+  // other modules and wires them up once the page has loaded.
+  scriptsDir: "./src/ts",
+  globalScripts: ["main"],
   shell: { brand: { title: "hTWOo Core" } },
 });
