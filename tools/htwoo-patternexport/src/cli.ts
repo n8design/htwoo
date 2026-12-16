@@ -127,6 +127,7 @@ function printHelp(): void {
 
 // Main execution
 async function main() {
+    console.warn(chalk.yellow('@n8d/htwoo-pattern-export is deprecated and will be removed in hTWOo 3.0. Pattern Dump uses @n8d/htwoo-patterns where npm installs it, so nothing needs exporting.'));
     const { mode, options } = parseArgs(process.argv);
 
     if (mode === 'toggle') {

@@ -1,5 +1,8 @@
 # @n8d/htwoo-pattern-export
 
+> **Deprecated, removed in hTWOo 3.0.** Pattern Dump uses `@n8d/htwoo-patterns` where npm installs it, so patterns
+> no longer need exporting, importing or toggling. See the package's README for the Pattern Dump setup.
+
 A CLI tool and programmatic API for exporting and comparing Pattern Lab patterns. Specifically designed for the [htwoo design system](https://github.com/n8design/htwoo) to safely manage pattern updates between source and consuming projects.
 
 ## Overview

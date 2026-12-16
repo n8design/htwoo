@@ -9,6 +9,8 @@ const path = require('path');
 const fs = require('fs');
 const { execSync } = require('child_process');
 
+console.warn('htwoo-toggle-patterns is deprecated and will be removed in hTWOo 3.0. With Pattern Dump, use exclude on the package entry instead.');
+
 // The user runs this from their PatternLab project root
 const cwd = process.cwd();
 
