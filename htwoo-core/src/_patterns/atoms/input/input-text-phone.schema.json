@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "object",
+          "properties": {
+            "descRef": {},
+            "diabled": {},
+            "disabled": {},
+            "errorRef": {},
+            "html-props": {},
+            "placeholder": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

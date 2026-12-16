@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "toggle": {
+          "type": "object",
+          "properties": {
+            "html-props": {},
+            "label": {
+              "type": "object",
+              "properties": {
+                "checked": {
+                  "type": "string"
+                },
+                "unchecked": {
+                  "type": "string"
+                }
+              }
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

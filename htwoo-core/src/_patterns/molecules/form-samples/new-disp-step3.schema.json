@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "form-flow": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "object",
+          "properties": {
+            "actual-time-to-resolve": {
+              "type": "object"
+            },
+            "follow-up-required": {
+              "type": "object"
+            },
+            "parts-materials": {
+              "type": "object"
+            },
+            "resolution-description": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

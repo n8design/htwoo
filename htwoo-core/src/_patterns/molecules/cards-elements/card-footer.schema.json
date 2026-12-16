@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "card": {
+      "type": "object",
+      "properties": {
+        "footer": {
+          "type": "object",
+          "properties": {
+            "modified": {
+              "type": "string"
+            },
+            "mugshot": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "properties": {
+        "modified": {},
+        "mugshot": {},
+        "name": {}
+      }
+    }
+  }
+}

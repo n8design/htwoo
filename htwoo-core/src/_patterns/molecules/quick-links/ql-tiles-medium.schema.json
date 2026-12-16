@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "quick-link": {
+      "type": "object",
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "mode": {},
+        "qlimg": {
+          "type": "object"
+        },
+        "qlsvg": {},
+        "title": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
