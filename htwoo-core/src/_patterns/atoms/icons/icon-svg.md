@@ -1,3 +1,3 @@
 ---
-hidden: true
+visibility: private
 ---
