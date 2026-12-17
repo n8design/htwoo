@@ -137,13 +137,12 @@ The component consists of:
 
 ## Dynamic ID Generation
 
-The component uses `getLastNumericId` helper to generate unique IDs:
+The component builds its id with the `getLastId` helper, the same helper the input uses in its
+`aria-describedby`, so the input's reference points at this element:
 
 ```handlebars
-{{#if descRef}}id="{{ descRef }}-{{ getLastNumericId }}"{{/if}}
+{{#if descRef}}id="{{ descRef }}-{{ getLastId }}"{{/if}}
 ```
-
-This ensures multiple descriptions have unique identifiers for proper ARIA relationships.
 
 ## Integration Examples
 
