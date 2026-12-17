@@ -14,14 +14,17 @@ Both are linked from old pages elsewhere (lab.n8d.studio/htwoo/… forwards to t
 404 on the Hugo site too. When Pattern Dump takes such routes, they become `redirectFrom` lines and this folder goes.
 
 The Hugo site's component pages (`/components/`) are gone: their text promised behaviour the components don't have.
-Five of their URLs redirect to the same pattern in hTWOo Core's Pattern Lab, `/htwoo-core/?p=<pattern>`, which
-`redirectFrom` can't name. They are the three that other sites link to and the two with the most visits. Every
+Five of their URLs redirect to the same pattern's page in hTWOo Core's workbench, which is a mount and so not a
+page `redirectFrom` can name. They are the three that other sites link to and the two with the most visits. Every
 other `/components/` URL is a 404.
 
 | Old URL | Goes to |
 |---|---|
-| `/components/atoms/buttons/button-icon/` | `/htwoo-core/?p=atoms-buttons-button-icon` |
-| `/components/atoms/grid/grid/` | `/htwoo-core/?p=atoms-grid-grid` |
-| `/components/molecules/quick-links/ql-tiles-large/` | `/htwoo-core/?p=molecules-quick-links-ql-tiles-large` |
-| `/components/templates/teams/teams-dashboard/` | `/htwoo-core/?p=templates-teams-teams-dashboard` |
-| `/components/organism/quick-links-grid/quick-links-tiles-grid/` | `/htwoo-core/?p=organism-quick-links-grid-quick-links-tiles-grid` |
+| `/components/atoms/buttons/button-icon/` | `/htwoo-core/atoms/buttons/button-icon/` |
+| `/components/atoms/grid/grid/` | `/htwoo-core/atoms/grid/` |
+| `/components/molecules/quick-links/ql-tiles-large/` | `/htwoo-core/molecules/quick-links/ql-tiles-large/` |
+| `/components/templates/teams/teams-dashboard/` | `/htwoo-core/templates/teams/teams-dashboard/` |
+| `/components/organism/quick-links-grid/quick-links-tiles-grid/` | `/htwoo-core/organism/quick-links-grid/quick-links-tiles-grid/` |
+
+hTWOo Core's own old addresses (Pattern Lab's `/htwoo-core/patterns/…` pages and `/htwoo-core/?p=<id>`) are kept by
+htwoo-core's `pd:build` (`htwoo-core/scripts/workbench-build.mjs`), inside the workbench it builds.
