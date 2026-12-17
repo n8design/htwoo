@@ -128,7 +128,7 @@ test.describe('Comprehensive Accessibility Testing', () => {
 
   for (const pattern of PATTERNS_TO_TEST) {
     test(`should test accessibility for ${pattern}`, async ({ page }) => {
-      const patternUrl = `http://localhost:3000/public/patterns/${pattern}/${pattern}.rendered.html`;
+      const patternUrl = `http://localhost:3000/patterns/${pattern}/${pattern}.rendered.html`;
       
       try {
         // Navigate to pattern with a timeout
