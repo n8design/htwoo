@@ -9,6 +9,8 @@ on:
     paths:
       # website/** includes the theme submodule's pointer, website/theme.
       - "website/**"
+      # The site publishes htwoo-core's workbench at /htwoo-core/.
+      - "htwoo-core/**"
       - ".gitmodules"
       - ".github/workflows/website-pr.yml"
 
@@ -40,8 +42,12 @@ jobs:
       - name: Install the workspace
         run: npm ci --no-audit --no-fund
 
-      - name: Build the hTWOo Core style guide
-        run: npm run pl:publish-docs -w htwoo-core
+      # Pattern Dump's workbench for /htwoo-core/, with Pattern Lab's old addresses as redirects and every page
+      # marked noindex (htwoo-core/scripts/workbench-build.mjs).
+      - name: Build the hTWOo Core workbench
+        env:
+          SITE_URL: https://htwoo.io/
+        run: npm run pd:build -w htwoo-core
 
       - name: Build the hTWOo React Storybook
         run: npm run build-storybook -w htwoo-react

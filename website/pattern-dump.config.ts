@@ -36,9 +36,10 @@ export default defineConfig({
     tagPages: false,
     categoryPages: false,
     // The other tools' finished files, published as they are. The two builds run before `pd build`
-    // (htwoo-core's `pl:publish-docs`, htwoo-react's `build-storybook`); `pd build` stops if either is missing.
+    // (htwoo-core's `pd:build`, its Pattern Dump workbench with Pattern Lab's old addresses, and htwoo-react's
+    // `build-storybook`); `pd build` stops if either is missing.
     mounts: [
-      { from: "../docs/htwoo-core", to: "/htwoo-core/" },
+      { from: "../htwoo-core/pd-dist", to: "/htwoo-core/" },
       { from: "../docs/htwoo-react", to: "/htwoo-react/" },
       // The files the Hugo site's component pages loaded (frozen/README.md); the pages themselves are gone.
       // One mount per folder: two mounts can't share a route, and the theme's files have `/`.
@@ -68,7 +69,7 @@ export default defineConfig({
             children: [
               { href: "/htwoo-core/", label: "hTWOo Core" },
               { href: "/htwoo-react/", label: "hTWOo React" },
-              { href: "/htwoo-core/patterns/design-tokens-icon-overview/design-tokens-icon-overview.rendered.html", label: "hTWOo Icons" },
+              { href: "/htwoo-core/design-tokens/icon-overview/", label: "hTWOo Icons" },
             ],
           },
           {
