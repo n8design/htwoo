@@ -7,7 +7,6 @@ import { initPivot } from './pivot.js';
 /** Menu Helpers */
 import { initMenu } from './nav.js';
 import { FileUploadHandler } from './file.js';
-// import InputMask from './vendor/estelle/input-mask.js';
 /** Overflow */
 import * as overflow from './overflow.js';
 
@@ -220,8 +219,6 @@ const afterLoaded = (): void => {
 
   overflow.init();
 
-  // new InputMask();
-
   setTimeout(() => {
     const tmpHidden = document.querySelectorAll('.tmp-hidden');
 
@@ -239,3 +236,6 @@ const afterLoaded = (): void => {
 
 // Initialize the application when the window loads
 window.onload = afterLoaded;
+
+// Public API of the package entry (lib/js/main.d.ts, the htwoo UMD global)
+export { HOODialog, DialogType, FileUploadHandler, ariaSelect, initTables, initPivot, initMenu, overflow };
