@@ -1,4 +1,4 @@
-# Builds and deploys htwoo.io. htwoo-core's style guide and htwoo-react's Storybook build with their own
+# Builds and deploys htwoo.io. htwoo-core's workbench and htwoo-react's Storybook build with their own
 # commands, then Pattern Dump builds the website, whose site config (website/pattern-dump.config.ts) declares
 # every part of the deployment. Its output is uploaded as it is.
 name: Deploy the website
@@ -52,8 +52,12 @@ jobs:
       - name: Install the workspace
         run: npm ci --no-audit --no-fund
 
-      - name: Build the hTWOo Core style guide
-        run: npm run pl:publish-docs -w htwoo-core
+      # Pattern Dump's workbench for /htwoo-core/, with Pattern Lab's old addresses as redirects and every page
+      # marked noindex (htwoo-core/scripts/workbench-build.mjs).
+      - name: Build the hTWOo Core workbench
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: npm run pd:build -w htwoo-core
 
       - name: Build the hTWOo React Storybook
         run: npm run build-storybook -w htwoo-react
