@@ -33,6 +33,50 @@ const COPIES = [
   { from: 'helpers/hbs', to: 'helpers/hbs' }
 ];
 
+// Deprecated, removed in 3.0: Pattern Lab's names for the folder docs. Each folder's index.md is also written
+// under the name it had up to 2.9.x, so projects that read the package with Pattern Lab keep their folder docs.
+// Pattern Dump reads index.md and ignores these copies.
+const LEGACY_FOLDER_DOCS = {
+  'atoms': '_atoms.md',
+  'atoms/avatar': '_avatar.md',
+  'atoms/buttons': '_buttons.md',
+  'atoms/forms': '_forms.md',
+  'atoms/grid': '_grid.md',
+  'atoms/icons': '_icons.md',
+  'atoms/images': '_images.md',
+  'atoms/input': '_inputs.md',
+  'atoms/meta': '_meta.md',
+  'atoms/output': '_output.md',
+  'atoms/table': '_table.md',
+  'atoms/tooltip': '_tooltip.md',
+  'atoms/typography': '_typography.md',
+  'atoms/validation': '_validation.md',
+  'design-tokens': '_design-tokens.md',
+  'design-tokens/motion': '_motion.md',
+  'molecules': '_molecules.md',
+  'molecules/accordion': '_accordion.md',
+  'molecules/avatar-with-presence': '_avatar-with-presence.md',
+  'molecules/cards-elements': '_cards.md',
+  'molecules/dialogs': '_dialogs.md',
+  'molecules/media': '_media.md',
+  'molecules/menus': '_menus.md',
+  'molecules/meta': '_tag-lists.md',
+  'molecules/persona': '_persona.md',
+  'molecules/quick-links': '_index.md',
+  'molecules/webpart-related': '_webpart-related.md',
+  'organism': '_organism.md',
+  'organism/accordion': '_accordion.md',
+  'organism/dialogs': '_dialogs.md',
+  'organism/dialogs/legacy': '_legacy.md',
+  'organism/facepiles': '_facepiles.md',
+  'organism/form-sample': '_form-samples.md',
+  'organism/media': '_media.md',
+  'organism/quick-links-grid': '_quick-links-grid.md',
+  'pages': '_pages.md',
+  'templates': '_templates.md',
+  'templates/teams': '_teams-dashboard.md'
+};
+
 /** Glob -> RegExp for forward-slash relative paths: `**` any depth, `*` one segment, `?` one char. */
 function globToRegExp(glob) {
   let re = '';
@@ -122,12 +166,18 @@ function expectedFiles(from, excludes = []) {
   return files;
 }
 
+/** Package paths (relative to _patterns) of the legacy folder doc copies. */
+function legacyFolderDocs() {
+  return Object.entries(LEGACY_FOLDER_DOCS).map(([dir, name]) => ({ index: `${dir}/index.md`, legacy: `${dir}/${name}` }));
+}
+
 /** Compare the package folders with their sources: same file lists, and no required folder empty. */
 function reportCompleteness(pkgRoot) {
   let ok = true;
   for (const { from, to, excludes } of COPIES) {
     const target = path.join(pkgRoot, to);
     const expected = new Set(expectedFiles(path.join(projectRoot, from), excludes));
+    if (to === '_patterns') legacyFolderDocs().forEach(({ legacy }) => expected.add(legacy));
     const actual = new Set(fs.existsSync(target)
       ? listFiles(target).map(abs => path.relative(target, abs).split(path.sep).join('/'))
       : []);
@@ -164,6 +214,10 @@ function build() {
     const { copied, skipped } = copyTree(path.join(projectRoot, from), path.join(packageRoot, to), excludes);
     console.log(`📦 ${from} -> ${to}: ${copied} files${skipped.length ? `, excluded ${skipped.join(', ')}` : ''}`);
   }
+  const patternsDir = path.join(packageRoot, '_patterns');
+  const legacy = legacyFolderDocs();
+  for (const { index, legacy: name } of legacy) fs.copyFileSync(path.join(patternsDir, index), path.join(patternsDir, name));
+  console.log(`📦 ${legacy.length} folder docs also written under their Pattern Lab names (deprecated)`);
   fs.copyFileSync(path.join(projectRoot, 'LICENSE'), path.join(packageRoot, 'LICENSE'));
   return checkPackage(packageRoot);
 }

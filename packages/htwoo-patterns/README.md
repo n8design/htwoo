@@ -52,6 +52,9 @@ Copy the patterns into your Pattern Lab source folder yourself (adjust `source/`
 npx shx cp -r node_modules/@n8d/htwoo-patterns/_patterns node_modules/@n8d/htwoo-patterns/_data node_modules/@n8d/htwoo-patterns/images source/
 ```
 
+Each folder's doc is `index.md`, the name Pattern Dump reads. The package also carries a copy under the name Pattern
+Lab used up to 2.9.x (`_atoms.md`, `_buttons.md`, …). The copies are deprecated and removed in 3.0.
+
 For a ready-made Pattern Lab setup (Ice Build, hot reload, plugins) see [`@n8d/htwoo-patternlab-config`](https://www.npmjs.com/package/@n8d/htwoo-patternlab-config).
 
 ## Package Contents
