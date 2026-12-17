@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "legend": {
+      "type": "object",
+      "properties": {
+        "aria-tags": {
+          "type": "string"
+        },
+        "html-props": {
+          "type": "string"
+        },
+        "modifier": {},
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

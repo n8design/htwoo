@@ -6,7 +6,7 @@ import path from 'path';
 
 const require = createRequire(import.meta.url);
 const Handlebars = require('handlebars');
-const registerTestHelpers = require(path.resolve(__dirname, '../../../helpers/hbs/test.js'));
+const registerTestHelpers = require(path.resolve(__dirname, '../../../helpers/hbs/fallbacks.js'));
 
 describe('getId / getLastNumericId', () => {
   const hbs = Handlebars.create();

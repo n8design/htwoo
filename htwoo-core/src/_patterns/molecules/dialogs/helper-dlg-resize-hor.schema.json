@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "dlg-horizontal": {
+      "type": "object",
+      "properties": {
+        "dlg-btn-20vw": {
+          "type": "object"
+        },
+        "dlg-btn-50vw": {
+          "type": "object"
+        },
+        "dlg-btn-75vw": {
+          "type": "object"
+        },
+        "dlg-btn-unset": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

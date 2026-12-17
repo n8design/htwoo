@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "radiobutton-group-cols": {
+      "type": "object",
+      "properties": {
+        "cols": {
+          "type": "object",
+          "properties": {
+            "desktop": {
+              "type": "number"
+            },
+            "mobile": {
+              "type": "number"
+            }
+          }
+        },
+        "items": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

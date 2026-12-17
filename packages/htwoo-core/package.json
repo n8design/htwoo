@@ -47,7 +47,7 @@
     },
     "themes": {
       "dir": "lib/sass/themes",
-      "default": "blue",
+      "default": "teal",
       "switch": "stylesheet"
     },
     "scripts": "lib/ts",

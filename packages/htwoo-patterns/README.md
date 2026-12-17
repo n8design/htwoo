@@ -23,15 +23,26 @@ npm install @n8d/htwoo-core @n8d/htwoo-patterns
 
 ### Using with Pattern Dump
 
-Install both packages, then add `"@n8d/htwoo-patterns"` to `packages` in your Pattern Dump config:
+Install both packages, then add `"@n8d/htwoo-patterns"` to `packages` in your Pattern Dump config, and render the
+patterns by Pattern Lab's Handlebars rules:
 
 ```bash
 npm install @n8d/htwoo-core @n8d/htwoo-patterns
 ```
 
 ```ts
-packages: ["@n8d/htwoo-patterns"],
+export default defineConfig({
+  packages: ["@n8d/htwoo-patterns"],
+  compat: "pattern-lab-handlebars",
+});
 ```
+
+Pattern Dump reads the patterns where npm installed them, so nothing is copied into your project. `compat` is needed
+in 2.x: 64 of the patterns rely on Pattern Lab's rules for an include's data or the preview's body class, and render
+differently without it.
+
+To leave patterns out, use `exclude` on the package's entry (`packages: [{ name: "@n8d/htwoo-patterns", exclude:
+["pages/**"] }]`). It replaces the toggle scripts below.
 
 ### Pattern Lab
 
@@ -40,6 +51,9 @@ Copy the patterns into your Pattern Lab source folder yourself (adjust `source/`
 ```bash
 npx shx cp -r node_modules/@n8d/htwoo-patterns/_patterns node_modules/@n8d/htwoo-patterns/_data node_modules/@n8d/htwoo-patterns/images source/
 ```
+
+Each folder's doc is `index.md`, the name Pattern Dump reads. The package also carries a copy under the name Pattern
+Lab used up to 2.9.x (`_atoms.md`, `_buttons.md`, …). The copies are deprecated and removed in 3.0.
 
 For a ready-made Pattern Lab setup (Ice Build, hot reload, plugins) see [`@n8d/htwoo-patternlab-config`](https://www.npmjs.com/package/@n8d/htwoo-patternlab-config).
 
@@ -69,7 +83,10 @@ For a ready-made Pattern Lab setup (Ice Build, hot reload, plugins) see [`@n8d/h
 
 Refer to the [hTWOo documentation](https://lab.n8d.studio/htwoo/) for detailed pattern usage.
 
-### Toggling Pattern Visibility
+### Toggling Pattern Visibility (deprecated)
+
+> **Deprecated in 2.x, removed in 3.0:** `htwoo-toggle-patterns` and the package's `toggle-hidden`, `hide-all` and
+> `show-all` scripts (from `@n8d/htwoo-pattern-export`). With Pattern Dump, use `exclude` instead (see above).
 
 Control which patterns are visible in Pattern Lab by toggling the `hidden` property:
 

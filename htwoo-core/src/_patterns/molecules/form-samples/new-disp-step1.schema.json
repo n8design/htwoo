@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "form-flow": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "object",
+          "properties": {
+            "datetime-reported": {
+              "type": "object"
+            },
+            "description": {
+              "type": "object"
+            },
+            "equipment-asset-Id": {
+              "type": "object"
+            },
+            "issue-type": {
+              "type": "object"
+            },
+            "location": {
+              "type": "object"
+            },
+            "priority-level": {
+              "type": "object"
+            },
+            "reported-by": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

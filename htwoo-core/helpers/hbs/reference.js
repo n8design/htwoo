@@ -9,11 +9,6 @@ const _ = require('lodash');
 
 module.exports = function (Handlebars) {
   
-  // Add the missing eq helper
-  Handlebars.registerHelper('eq', function(a, b) {
-    return a === b;
-  });
-  
   // Register a preprocessor for pattern data
   // This would need to be integrated with PatternLab's data processing
   Handlebars.registerHelper('reference', function() {

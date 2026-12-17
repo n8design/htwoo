@@ -3,46 +3,46 @@
     <fieldset id="new-item-form" class="hoo-fieldset no-outline">
         <div class="hoo-field" role="group">
             {{#issue-type}}
-            {{> atoms-label }}
+            {{> atoms-label base="issue-type" }}
             {{> molecules-radio-button-group}}
             {{/issue-type}}
         </div>
         <div class="hoo-field stretched" role="group">
             {{#location}}
-            {{> atoms-label }}
+            {{> atoms-label base="location" }}
             {{> atoms-select-grouped }}
             {{/location}}
         </div>
         <div class="hoo-field" role="group">
             {{#equipment-asset-Id}}
-            {{> atoms-label }}
-            {{> atoms-input-text }}
-            {{> atoms-input-description }}
+            {{> atoms-label base="equipment-asset-Id" }}
+            {{> atoms-input-text base="equipment-asset-Id" }}
+            {{> atoms-input-description base="equipment-asset-Id" }}
             {{/equipment-asset-Id}}
         </div>
         <div class="hoo-field" role="group">
             {{#priority-level}}
-            {{> atoms-label }}
+            {{> atoms-label base="priority-level" }}
             {{> molecules-radio-button-group}}
             {{/priority-level}}
         </div>
         <div class="hoo-field" role="group">
             {{#description}}
-            {{> atoms-label }}
-            {{> atoms-input-description }}
-            {{> atoms-input-textarea }}
+            {{> atoms-label base="description" }}
+            {{> atoms-input-description base="description" }}
+            {{> atoms-input-textarea base="description" }}
             {{/description}}
         </div>
         <div class="hoo-field" role="group">
             {{#reported-by}}
-            {{> atoms-label }}
-            {{> atoms-input-text }}
+            {{> atoms-label base="reported-by" }}
+            {{> atoms-input-text base="reported-by" }}
             {{/reported-by}}
         </div>
         <div class="hoo-field" role="group">
             {{#datetime-reported}}
-            {{> atoms-label }}
-            {{> atoms-input-datetime-local }}
+            {{> atoms-label base="datetime-reported" }}
+            {{> atoms-input-datetime-local base="datetime-reported" }}
             {{/datetime-reported}}
         </div>
         <div class="actions">

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "dataSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FileSize": {
+            "type": "number"
+          },
+          "Filename": {
+            "type": "string"
+          },
+          "Icon": {
+            "type": "string"
+          },
+          "Modified": {
+            "type": "string"
+          },
+          "ModifiedBy": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

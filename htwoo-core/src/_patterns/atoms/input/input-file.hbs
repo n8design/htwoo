@@ -1,6 +1,6 @@
 {{#input.file-upload}}
 <section class="hoo-input-file">
-    <label class="hoo-infile-label" name="file-upload" tabIndex="-1" for="{{ getId "file-upload" }}" draggable="true">
+    <label class="hoo-infile-label" name="file-upload" tabIndex="-1" for="{{id "file-upload"}}" draggable="true">
         <div class="hoo-infile-icon">
             {{> atoms-icon }}
         </div>
@@ -12,7 +12,7 @@
             {{/description }}
         </div>
     </label>
-    <input type="file" id="{{ getLastId }}" name="{{name}}" class="hoo-infile-context" multiple aria-describedby="{{ getLastId }}-content" />
-    <output class="hoo-infile-output" id="{{ getLastId }}-content" aria-live="polite" title="Current selection"></output>
+    <input type="file" id="{{id "file-upload"}}" name="{{name}}" class="hoo-infile-context" multiple aria-describedby="{{id "file-upload"}}-content" />
+    <output class="hoo-infile-output" id="{{id "file-upload"}}-content" aria-live="polite" title="Current selection"></output>
 {{/input.file-upload}}
 </section>

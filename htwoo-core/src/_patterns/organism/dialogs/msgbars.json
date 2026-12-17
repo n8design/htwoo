@@ -6,5 +6,10 @@
             "aria-label": "Close",
             "props": " autofocus"
         }
+    },
+    "icons": {
+        "info": "icon-info-filled",
+        "warning": "icon-warning-filled",
+        "success": "icon-checkmark-circle-filled"
     }
 }

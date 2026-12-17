@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "progress-bar-step": {
+      "type": "object",
+      "properties": {
+        "indicator-offset": {},
+        "label": {
+          "type": "string"
+        },
+        "step-offset": {}
+      }
+    }
+  }
+}

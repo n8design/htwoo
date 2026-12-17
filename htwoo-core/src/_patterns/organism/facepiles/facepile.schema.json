@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "avatars": {
+      "type": "array"
+    },
+    "count": {
+      "type": "number"
+    },
+    "facepile-count": {
+      "type": "number"
+    },
+    "facepile-size": {
+      "type": "number"
+    },
+    "size": {
+      "type": "number"
+    }
+  }
+}

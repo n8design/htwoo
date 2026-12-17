@@ -6,3 +6,5 @@ node_modules
 # Test results - consolidated in test-results/
 test-results/
 !test-results/.gitkeep
+# Pattern Dump build
+pd-dist/

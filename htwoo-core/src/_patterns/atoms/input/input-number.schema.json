@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "object",
+          "properties": {
+            "descRef": {},
+            "disabled": {},
+            "errorRef": {},
+            "html-props": {},
+            "max": {
+              "type": "number"
+            },
+            "min": {
+              "type": "number"
+            },
+            "readonly": {}
+          }
+        }
+      }
+    }
+  }
+}

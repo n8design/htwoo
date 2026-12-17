@@ -43,5 +43,8 @@
                 "props": "id=\"btn-fullscreen\""
             }
         }
-    ]
+    ],
+    "icons": {
+        "info": "icon-info-filled"
+    }
 }

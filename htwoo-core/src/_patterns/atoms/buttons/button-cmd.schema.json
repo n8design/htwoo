@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "buttonCmd": {
+      "type": "object",
+      "properties": {
+        "contextMenu": {
+          "type": "object",
+          "properties": {
+            "contextItems": {
+              "type": "array"
+            }
+          }
+        },
+        "iconAction": {
+          "type": "string"
+        },
+        "iconDown": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "modifier": {},
+        "props": {}
+      }
+    }
+  }
+}

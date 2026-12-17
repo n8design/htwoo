@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "card": {
+      "type": "object",
+      "properties": {
+        "title": {}
+      }
+    },
+    "title": {
+      "type": "string"
+    }
+  }
+}

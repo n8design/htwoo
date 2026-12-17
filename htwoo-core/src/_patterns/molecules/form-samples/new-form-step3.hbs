@@ -3,30 +3,30 @@
 <fieldset id="resolution" class="hoo-fieldset no-outline">
     <div class="hoo-field" role="group">
         {{#resolution-description}}
-        {{> atoms-label }}
-        {{> atoms-input-description }}
-        {{> atoms-input-textarea }}
+        {{> atoms-label base="resolution-description" }}
+        {{> atoms-input-description base="resolution-description" }}
+        {{> atoms-input-textarea base="resolution-description" }}
         {{/resolution-description}}
     </div>
     <div class="hoo-field" role="group">
         {{#parts-materials}}
-        {{> atoms-label }}
-        {{> atoms-input-description }}
-        {{> atoms-input-textarea }}
+        {{> atoms-label base="parts-materials" }}
+        {{> atoms-input-description base="parts-materials" }}
+        {{> atoms-input-textarea base="parts-materials" }}
         {{/parts-materials}}
     </div>
     <div class="hoo-field" role="group">
         {{#actual-time-to-resolve}}
-        {{> atoms-label }}
-        {{> atoms-input-text-suffixed }}
-        {{> atoms-input-description }}
+        {{> atoms-label base="actual-time-to-resolve" }}
+        {{> atoms-input-text-suffixed base="actual-time-to-resolve" }}
+        {{> atoms-input-description base="actual-time-to-resolve" }}
         {{/actual-time-to-resolve}}
     </div>
     <div class="hoo-field" role="group">
         {{#follow-up-required}}
-        {{> atoms-label }}
-        {{> atoms-toggle }}
-        {{> atoms-input-description }}
+        {{> atoms-label base="follow-up-required" }}
+        {{> atoms-toggle base="follow-up-required" }}
+        {{> atoms-input-description base="follow-up-required" }}
         {{/follow-up-required}}
     </div>
     <div class="actions">
