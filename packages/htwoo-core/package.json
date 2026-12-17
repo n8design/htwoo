@@ -1,9 +1,8 @@
 {
   "name": "@n8d/htwoo-core",
-  "version": "2.7.3",
+  "version": "2.9.2",
   "description": "hTWOo is a Fluent Design Framework purely in HTML and CSS",
   "main": "dist/js/cjs/htwoo.js",
-  "module": "dist/js/amd/htwoo.js",
   "types": "lib/js/main.d.ts",
   "scripts": {
     "test": "vitest run",
@@ -17,15 +16,6 @@
     "version": "node ../../htwoo-core/scripts/sync-versions.js sync",
     "postversion": "node ../../htwoo-core/scripts/sync-versions.js tag && git push origin main --follow-tags"
   },
-  "exports": {
-    ".": {
-      "require": "./dist/js/cjs/htwoo.js",
-      "import": "./dist/js/amd/htwoo.js",
-      "default": "./dist/js/umd/htwoo.js"
-    },
-    "./css": "./dist/css/htwoo.min.css",
-    "./sass": "./lib/sass/_htwoo-core.scss"
-  },
   "keywords": [
     "Fluent Design",
     "Office UI Framework",
@@ -38,10 +28,39 @@
   ],
   "files": [
     "dist",
+    "legacy",
     "lib",
     "index.js",
     "index.d.ts"
   ],
+  "patternDump": {
+    "styles": {
+      "dir": "lib/sass",
+      "entry": [
+        "htwoo.scss",
+        "htwoo-document.scss"
+      ],
+      "documentBase": [
+        "00-base",
+        "01-atoms/typography"
+      ]
+    },
+    "themes": {
+      "dir": "lib/sass/themes",
+      "default": "blue",
+      "switch": "stylesheet"
+    },
+    "scripts": "lib/ts",
+    "globalScripts": [
+      "dialog",
+      "nav",
+      "pivot",
+      "overflow",
+      "select",
+      "table",
+      "main"
+    ]
+  },
   "author": "Stefan Bauer (@stfbauer)",
   "homepage": "https://lab.n8d.studio/htwoo/",
   "funding": "https://github.com/sponsors/StfBauer",

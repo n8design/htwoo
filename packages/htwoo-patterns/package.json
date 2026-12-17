@@ -1,7 +1,7 @@
 {
   "name": "@n8d/htwoo-patterns",
-  "version": "2.2.3",
-  "description": "hTWOo Patterns to setup custom style guide",
+  "version": "2.9.2",
+  "description": "hTWOo Handlebars patterns, data, helpers and images for style guides (PatternLab, Pattern Dump)",
   "private": false,
   "bin": {
     "htwoo-toggle-patterns": "./lib/toggle-patterns.js"
@@ -9,18 +9,17 @@
   "files": [
     "_patterns",
     "_data",
+    "helpers",
     "images",
     "lib",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "node ./lib/move-patterns.js",
-    "export": "pattern-export --source ../../htwoo-core/src/_patterns --data ../../htwoo-core/src/_data --images ../../htwoo-core/src/images --output .",
-    "export:verbose": "pattern-export --source ../../htwoo-core/src/_patterns --data ../../htwoo-core/src/_data --images ../../htwoo-core/src/images --output . --verbose",
-    "export:dry-run": "pattern-export --source ../../htwoo-core/src/_patterns --data ../../htwoo-core/src/_data --images ../../htwoo-core/src/images --output . --dry-run --verbose",
-    "compare": "pattern-export --source ../../htwoo-core/src/_patterns --data ../../htwoo-core/src/_data --images ../../htwoo-core/src/images --output . --verbose",
+    "build": "npm --prefix ../../htwoo-core run build:patterns-package",
+    "test": "npm run check:collisions",
+    "check:collisions": "node ../../htwoo-core/scripts/build-patterns-package.js --check _patterns",
+    "prepack": "node ../../htwoo-core/scripts/build-patterns-package.js --check _patterns && node ../../htwoo-core/scripts/sync-versions.js check",
     "toggle-hidden": "pattern-export toggle-hidden --source _patterns",
     "toggle-hidden:dry-run": "pattern-export toggle-hidden --source _patterns --dry-run --verbose",
     "hide-all": "pattern-export hide-all --source _patterns",
@@ -28,8 +27,20 @@
     "show-all": "pattern-export show-all --source _patterns",
     "show-all:dry-run": "pattern-export show-all --source _patterns --dry-run --verbose"
   },
+  "peerDependencies": {
+    "@n8d/htwoo-core": "2.9.2"
+  },
   "dependencies": {
-    "@n8d/htwoo-pattern-export": "^1.0.2"
+    "@n8d/htwoo-pattern-export": "^1.0.2",
+    "lodash": "^4.17.21"
+  },
+  "patternDump": {
+    "patterns": "_patterns",
+    "data": "_data",
+    "helpers": "helpers/hbs",
+    "assets": [
+      "images"
+    ]
   },
   "repository": {
     "type": "git",

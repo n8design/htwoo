@@ -71,9 +71,9 @@ describe('Package structure', () => {
     expect(fs.existsSync(path.join(packageRoot, 'index.d.ts'))).toBe(true);
   });
   
-  test('should not have font files', () => {
-    // Should not have fonts directory
-    expect(!fs.existsSync(path.join(packageRoot, 'lib/sass/00-base/fonts'))).toBe(true);
+  test('should still ship the deprecated font SCSS', () => {
+    // Deprecated, removal postponed to 3.0
+    expect(fs.existsSync(path.join(packageRoot, 'lib/sass/00-base/fonts'))).toBe(true);
   });
   
   test('should have required package metadata', () => {
@@ -85,13 +85,12 @@ describe('Package structure', () => {
     expect(packageJson.name).toBe('@n8d/htwoo-core');
     expect(typeof packageJson.version).toBe('string');
     expect(packageJson.main).toBe('dist/js/cjs/htwoo.js');
-    expect(packageJson.module).toBe('dist/js/amd/htwoo.js');
     expect(packageJson.types).toBe('lib/js/main.d.ts');
     
-    // Check exports configuration
-    expect(packageJson.exports).toHaveProperty('.');
-    expect(packageJson.exports).toHaveProperty('./css');
-    expect(packageJson.exports).toHaveProperty('./sass');
+    // No module field and no exports map in 2.x: an exports map would block the deep imports
+    // 2.7.1 consumers use (lib/sass/..., lib/sass/themes/*.json). ESM + exports come with 3.0.
+    expect(packageJson).not.toHaveProperty('module');
+    expect(packageJson).not.toHaveProperty('exports');
     
     // Check files array
     expect(packageJson.files).toContain('dist');

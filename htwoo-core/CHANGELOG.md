@@ -1,3 +1,103 @@
+## 2.9.2 (unreleased)
+
+Fixes found by comparing a Pattern Dump style guide with the same components in Pattern Lab.
+
+
+### @n8d/htwoo-core
+
+#### Fixed
+
+* `getLastNumericId` returned `NaN` for ids whose prefix contains a dash: `getId("file-upload")` produced `file-upload-47`, and the helper then parsed `"upload"`. Templates rendered `id="NaN-content"`. It now reads the trailing segment.
+* `patternDump.styles.documentBase` also lists `01-atoms/typography`. The `h1`–`h3`, `p`, `pre` and link rules carry no class, so nothing outside their own pattern linked them and headings got the wrong line height everywhere. These are the only class-less rules outside `00-base`.
+* `patternDump.globalScripts` also lists `main`. The other modules do not initialise themselves; `main.ts` wires up split buttons, overflow, pivots, tables, selects and file inputs on load.
+
+
+### @n8d/htwoo-patterns
+
+#### Fixed
+
+* Two data files did not parse and were dropped silently, so their patterns rendered without data: `organism/dialogs/generic-dialog.json` (single-quoted strings) and `molecules/menus/pivotbar-overflow.json` (trailing comma).
+* `organism/dialogs/dialog-sidebar..json` (double dot) is now `dialog-sidebar.json`, so the template finds its data.
+
+#### Removed
+
+* Data files that were empty or had no template: `atoms/avatar/avatar-tmp.json`, `atoms/input/select-drop-down-debug.json`, `atoms/table/table-new.json`, `atoms/table/table-optimized.json`, `organism/form-sample/details-item.json`, `organism/form-sample/new-item.json`
+
+
+## 2.9.1 (2026-09-17)
+
+
+### @n8d/htwoo-core
+
+#### Added
+
+* `lib/sass/themes/teams.dark.theme.scss` and `teams.dark.theme.json`, so all 12 themes register in Pattern Dump
+* `lib/sass/htwoo-document.scss`: an opt-in page layer, so the body background, text colour and font follow the active theme. `htwoo.scss` is unchanged and still sets no body styles.
+
+#### Deprecated (removed in 3.0)
+
+* `lib/sass/themes/teams.dark.scss` and `teams.dark.json` (without `.theme`)
+
+
+### @n8d/htwoo-patterns
+
+#### Fixed
+
+* 2.9.0 was published incomplete (100 of 903 files); 2.9.1 is the full package. The package check that runs before packing now compares the package with the htwoo-core sources, so an incomplete package can no longer be packed.
+
+
+## 2.9.0 (2026-09-17)
+
+An interim release that makes the hTWOo packages usable in Pattern Dump and fixes the published packages; the larger upgrade (Fluent UI 9) follows in 3.0.
+
+
+### @n8d/htwoo-core
+
+#### Fixed
+
+* `main` points at a real bundle (`dist/js/cjs/htwoo.js`); 2.7.1 pointed at an `index.js` that was not published
+* `dist/js/cjs/*` is real CommonJS (most bundles in that folder were AMD); the bundles are built from the TypeScript sources, and `lib/js/main.d.ts` declares the package API
+* the published README is the project README instead of the style guide's development notes
+* `package.json` carries a `patternDump` manifest (styles, themes, scripts), so Pattern Dump finds everything without configuration
+
+#### Added
+
+* the `htwoo` UMD global and the package entry export `HOODialog`, `DialogType`, `FileUploadHandler`, `ariaSelect`, `initTables`, `initPivot`, `initMenu` and `overflow`
+* `lib/ts`: the TypeScript sources of the behaviour scripts
+
+#### Removed
+
+* Pattern Lab development scripts from `lib/js` (`legacy/`, `prismjs/`, `themeswitch/`, `vendor/`, `pl-icon-finder.js`); they were never part of the design-system API
+
+#### Deprecated (removed in 3.0)
+
+* `legacy/`
+* `lib/sass/00-base/fonts/*`
+* `lib/sass/03-organism/dialog/_modal-dialog.scss` and `_sidebar.scss` (now forward to `dialog/legacy/`)
+
+
+### @n8d/htwoo-patterns
+
+#### Changed
+
+* version aligned with `@n8d/htwoo-core`: 2.2.3 → 2.9.0, with an exact peer dependency on `@n8d/htwoo-core` 2.9.0
+* built as a clean copy of the htwoo-core sources: stale templates, duplicate handles and orphaned data files that were no longer in the sources are gone. Includes of removed handles map to:
+
+  | Old include | New include |
+  |---|---|
+  | `atoms-elevation`, `atoms-elevations` | `design-tokens-elevation`, `design-tokens-elevations` |
+  | `atoms-add-n-slide`, `atoms-animation-block`, `atoms-delete-n-slide` | `design-tokens-add-n-slide`, `design-tokens-animation-block`, `design-tokens-delete-n-slide` |
+  | `atoms-table-collapsable` | `atoms-table-collapsible` |
+  | `atoms-error` | `atoms-failed` |
+  | `atoms-button-pivot-active`, `atoms-checkbox-disabled`, `atoms-input-text-disabled`, `atoms-label-disabled`, `atoms-label-required` | variants of `atoms-button-pivot`, `atoms-checkbox`, `atoms-input-text`, `atoms-label` (`~active`, `~disabled`, `~required` data) |
+
+* ships the Handlebars helpers (`helpers/hbs`) and declares their `lodash` dependency
+* the `postinstall` copy into Pattern Lab projects was removed; copy `_patterns`, `_data` and `images` manually (see the README)
+* `atoms/loading/shimmer-theme~*` and `shimmer-theme-inline~*` were renamed to `shimmer-theme-*` / `shimmer-theme-inline-*` (include names are unchanged)
+* dialog-iframe loads the hosted splash screen page instead of a Pattern Lab build path
+* the inline scripts of generic-dialog and form-flow-1/2 no longer throw when their elements are missing
+
+
 ## 2.7.3 (2025-06-09)
 
 
