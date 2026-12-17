@@ -14,6 +14,8 @@
     "prepl:publish-docs": "npx shx mkdir -p ../docs/htwoo-core/styleguide/images/ ../docs/htwoo-core/styleguide/css/ ../docs/htwoo-core/plugins/ ../docs/htwoo-core/js/ ../docs/htwoo-core/ice-hotreloader/dist/ && npx shx cp -r src/styleguide/images/ ../docs/htwoo-core/styleguide/ && npx shx cp -r src/plugins/plugin-design/ ../docs/htwoo-core/plugins/ && npx shx cp -r src/__js/* ../docs/htwoo-core/js/ && npx shx touch ../docs/htwoo-core/styleguide/css/pattern-lab-overrides.css && npx shx touch ../docs/htwoo-core/ice-hotreloader/dist/browser.min.js",
     "pl:publish-docs": "patternlab build --config ./patternlab-public.json",
     "pl:version": "patternlab --version",
+    "--- /// Pattern Dump Commands /// ---": "",
+    "pd:build": "node ./scripts/workbench-build.mjs",
     "--- /// Ice Commands /// ---": "",
     "ice:build": "ice-build watch --config ./ice.config.js",
     "ice:watch": "ice-build watch --config ./ice.config.js",

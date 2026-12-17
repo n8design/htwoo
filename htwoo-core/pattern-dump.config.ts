@@ -8,6 +8,8 @@ export default defineConfig({
   sourceDir: "./src",
   patternsDir: "./src/_patterns",
   outDir: "./pd-dist",
+  // The workbench is published on htwoo.io at /htwoo-core/ (the website mounts pd-dist there).
+  build: { basePath: "/htwoo-core/" },
   dataDir: "./src/_data",
   helpers: "./helpers/hbs",
   // Render by Pattern Lab's rules, as its Handlebars engine did: an include gets only the data its caller passes,
