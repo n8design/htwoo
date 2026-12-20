@@ -39,12 +39,12 @@ The hTWOo style guide, documentation and building platform is based on [patternl
 
 ## Website
 
-[htwoo.io](https://htwoo.io/) is built from this repository: its pages are in [`website/`](./website/) on `main`,
+[htwoo.io](https://htwoo.io/) is built from this repository: its pages are in [`website/`](https://github.com/n8design/htwoo/tree/main/website) on `main`,
 written in markdown and rendered by [Pattern Dump](https://www.npmjs.com/package/pattern-dump), together with
 hTWOo Core's style guide and hTWOo React's Storybook. Its look is the
 [htwoo-theme](https://github.com/n8design/htwoo-theme) repository, a git submodule at `website/theme`. A push to
 `main` that changes the website, htwoo-core or htwoo-react deploys it. How to run it locally and how a theme change
-reaches the site: [CONTRIBUTING.md](./CONTRIBUTING.md#website).
+reaches the site: [CONTRIBUTING.md](https://github.com/n8design/htwoo/blob/main/CONTRIBUTING.md#website).
 
 ## Engage
 
