@@ -1,0 +1,8 @@
+{
+    "input": {
+        "description": {
+            "descRef": "tel-format",
+            "text": "With or without the country code, like +1-234-567-8901 or 234-567-8901."
+        }
+    }
+}

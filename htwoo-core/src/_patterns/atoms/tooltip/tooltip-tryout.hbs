@@ -19,7 +19,7 @@
   }
 </style>
 <div class="tester">
-  <label class="hoo-label" for="password">Password:</label>
-  <input class="hoo-input-text" aria-describedby="passwordrules" id="password" type="password" />
+  <label class="hoo-label" for="{{id "input"}}">Password:</label>
+  <input class="hoo-input-text" aria-describedby="{{tooltip.descRef}}-{{id "input"}}" id="{{id "input"}}" type="password" />
   {{> atoms-tooltip }}
 </div>
