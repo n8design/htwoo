@@ -1,3 +1,55 @@
+## Unreleased
+
+hTWOo Core's own style guide and htwoo.io's `/htwoo-core/` now run on Pattern Dump. The CSS is unchanged; the patterns package gains JSON schemas for its data and deprecates its Pattern Lab tools.
+
+
+### @n8d/htwoo-core
+
+#### Changed
+
+* the `patternDump` manifest's default theme is `teal`, the theme Pattern Dump sites using the package now start in
+
+#### Fixed
+
+* collapsible tables: `initTables` (`lib/js/table.js` and the `dist/js` bundles) binds to `is-collapsible` and `collapsible`, the classes the markup and the styles use, so rows open on click. It looked for `is-collapsable` and `collapsable` before.
+
+#### Deprecated (removed in 3.0)
+
+* the Teams colour sets' old paths: `lib/sass/00-base/colors/TeamsTheme.scss`, `TeamsThemeDarkMode.scss`, `TeamsThemeDarkMode-fixed.scss` and `TeamsThemeHighContrast.scss` now forward to `lib/sass/themes/teams-theme.theme.scss`, `teams-theme-dark-mode.theme.scss`, `teams-theme-dark-mode-fixed.theme.scss` and `teams-theme-high-contrast.theme.scss`, which compile to the same CSS. Change your `@use` to the new path.
+
+
+### @n8d/htwoo-patterns
+
+#### Upgrading
+
+* **Pattern Dump sites set `compat: "pattern-lab-handlebars"`** on the package entry, so the patterns render by Pattern Lab's Handlebars rules. Use `exclude` on the same entry instead of `htwoo-toggle-patterns`; see the README.
+
+#### Added
+
+* a `<name>.schema.json` beside every template that reads data: the names it reads, with the types its sample data uses
+* `helpers/hbs/fallbacks.js`: `eq`, `lt`, `isdefined`, `defaultValue`, `ifCond`, `getId`, `getLastId`, `getLastNumericId` and `id`, registered only when the tool has no helper of that name. Pattern Lab gets them as before; Pattern Dump keeps its own.
+
+#### Changed
+
+* labels, inputs, descriptions and validation messages take their ids from `{{id "name"}}`, so the parts of one field share one id and no two fields share one. In Pattern Lab only the id values change; the date, month and week inputs now always carry their id.
+* values that templates wrote inline (message bar and dialog icons, split button carets, the breadcrumb separator icon) live in the pattern's data
+* the folder docs are `index.md`, with only their title and order; each component doc keeps only its front matter (title, description, status, order, visibility). `hidden: true` is now `visibility: private`.
+* the helpers no pattern calls (`test`, `getJsonContext`, `json`, `default`, `avatarWithSize`, `extendObject`, `repeatWithBase`, `inputWithState`, `inputShowcase`) are no longer registered
+
+#### Fixed
+
+* `aria-describedby` on inputs points at the description and validation message ids that exist; the file input's output no longer gets `NaN-content`
+
+#### Deprecated (removed in 3.0)
+
+* `htwoo-toggle-patterns`, which says so when it runs, and `@n8d/htwoo-pattern-export`: with Pattern Dump, the package is used where npm installs it
+* the folder docs' Pattern Lab names, `_<folder>.md`: still written as copies of `index.md`
+
+#### Removed
+
+* `_forms-index.md`, `organism/cards/_cards.md` and `atoms/input/INPUT-OPTIMIZATION.md`
+
+
 ## 2.9.2 (2026-09-26)
 
 Fixes found by comparing a Pattern Dump style guide with the same components in Pattern Lab.
