@@ -1,12 +1,25 @@
 #!/usr/bin/env node
 
 const { execSync } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 const yargs = require('yargs');
 
 /**
- * Complete release script for htwoo-core ecosystem
- * Handles version sync, package building, testing, and publishing
+ * Release script for @n8d/htwoo-core and @n8d/htwoo-patterns.
+ *
+ * The order:
+ *  1. checks: clean working tree, versions in sync, the tag is free, CHANGELOG.md has a "## Unreleased" section
+ *  2. tests: the core package build and both packages' tests
+ *  3. the version is set in the style guide and both packages (no tag yet)
+ *  4. the "## Unreleased" heading in CHANGELOG.md becomes "## <version> (<date>)"
+ *  5. both packages are built and packed into release-packs/<version>/
+ *  6. one release commit, and the annotated tag htwoo-core-v<version> on it
+ *  7. the packed tarballs are published, core first (htwoo-patterns peers on that exact core version)
+ *  8. the commit and the tag are pushed to <remote> (default origin)
+ *
+ * --dry-run runs 1 to 6 and `npm publish --dry-run` on the tarballs; it publishes and pushes nothing. The commit
+ * and the tag stay local, so they can be inspected or pushed to a fork by hand.
  */
 
 class HtwooReleaseManager {
@@ -15,261 +28,236 @@ class HtwooReleaseManager {
     this.repoRoot = path.resolve(this.projectRoot, '..');
     this.corePackagePath = path.join(this.repoRoot, 'packages', 'htwoo-core');
     this.patternsPackagePath = path.join(this.repoRoot, 'packages', 'htwoo-patterns');
+    this.changelogPath = path.join(this.projectRoot, 'CHANGELOG.md');
+    this.unreleasedHeading = /^## Unreleased[ \t]*$/m;
   }
 
-  /**
-   * Execute command with proper error handling
-   */
   exec(command, options = {}) {
-    try {
-      console.log(`🔄 Executing: ${command}`);
-      return execSync(command, {
-        stdio: 'inherit',
-        cwd: options.cwd || this.projectRoot,
-        ...options
-      });
-    } catch (error) {
-      console.error(`❌ Command failed: ${command}`);
-      throw error;
+    console.log(`🔄 Executing: ${command}`);
+    return execSync(command, {
+      stdio: 'inherit',
+      cwd: options.cwd || this.projectRoot,
+      ...options
+    });
+  }
+
+  read(command) {
+    return execSync(command, { cwd: this.repoRoot, encoding: 'utf8' }).trim();
+  }
+
+  currentVersion() {
+    return JSON.parse(fs.readFileSync(path.join(this.projectRoot, 'package.json'), 'utf8')).version;
+  }
+
+  nextVersion(options) {
+    if (options.version) {
+      if (!/^\d+\.\d+\.\d+$/.test(options.version)) {
+        throw new Error(`Invalid version: ${options.version}. Expected X.Y.Z`);
+      }
+      return options.version;
+    }
+    if (!options.bump) {
+      throw new Error('Specify --bump patch|minor|major or --version X.Y.Z');
+    }
+    const [major, minor, patch] = this.currentVersion().split('.').map(Number);
+    switch (options.bump) {
+      case 'major': return `${major + 1}.0.0`;
+      case 'minor': return `${major}.${minor + 1}.0`;
+      default: return `${major}.${minor}.${patch + 1}`;
     }
   }
 
-  /**
-   * Check prerequisites before release
-   */
-  checkPrerequisites(skipGitCheck = false) {
+  tagName(version) {
+    return `htwoo-core-v${version}`;
+  }
+
+  checkPrerequisites(version, skipGitCheck = false) {
     console.log('🔍 Checking prerequisites...');
-    
-    // Check git status
-    if (!skipGitCheck) {
-      try {
-        const gitStatus = execSync('git status --porcelain', {
-          cwd: this.repoRoot,
-          encoding: 'utf8'
-        });
-        if (gitStatus.trim() !== '') {
-          throw new Error('Git working directory is not clean. Please commit or stash changes first.');
-        }
-      } catch (error) {
-        console.error('❌ Git status check failed:', error.message);
-        throw error;
-      }
-    } else {
+
+    if (skipGitCheck) {
       console.log('⚠️  Skipping git status check');
+    } else if (this.read('git status --porcelain') !== '') {
+      throw new Error('The working tree is not clean. Commit or set aside your changes first.');
     }
 
-    // Check if on main branch
-    try {
-      const currentBranch = execSync('git branch --show-current', {
-        cwd: this.repoRoot,
-        encoding: 'utf8'
-      }).trim();
-      if (currentBranch !== 'main' && currentBranch !== 'master') {
-        console.warn(`⚠️  You are on branch '${currentBranch}', not main/master`);
-      }
-    } catch (error) {
-      console.warn('⚠️  Could not determine current branch');
+    const branch = this.read('git branch --show-current');
+    if (branch !== 'main') {
+      console.warn(`⚠️  You are on '${branch || 'a detached HEAD'}', not main`);
     }
 
-    // Check version sync
     this.exec('node scripts/sync-versions.js check');
-    
+
+    if (version) {
+      const tag = this.tagName(version);
+      if (this.read(`git tag -l "${tag}"`) !== '') {
+        throw new Error(`The tag ${tag} already exists.`);
+      }
+      const changelog = fs.readFileSync(this.changelogPath, 'utf8');
+      if (!this.unreleasedHeading.test(changelog)) {
+        throw new Error('htwoo-core/CHANGELOG.md has no "## Unreleased" section. Write the release notes there first.');
+      }
+    }
+
     console.log('✅ Prerequisites check passed');
   }
 
-  /**
-   * Run tests to ensure quality
-   */
   runTests() {
     console.log('🧪 Running tests...');
-    
-    // Run styleguide build test
     this.exec('npm run build:package');
-    
-    // Run core package tests
     this.exec('npm test', { cwd: this.corePackagePath });
-    
+    this.exec('npm test', { cwd: this.patternsPackagePath });
     console.log('✅ All tests passed');
   }
 
-  /**
-   * Bump version and sync
-   */
-  bumpVersion(type, message) {
-    console.log(`📈 Bumping ${type} version...`);
-    
-    const cmd = message 
-      ? `node scripts/sync-versions.js bump ${type} "${message}"`
-      : `node scripts/sync-versions.js bump ${type}`;
-    
-    this.exec(cmd);
-    
-    console.log('✅ Version bumped and synced');
+  setVersion(version) {
+    console.log(`📌 Setting version ${version}...`);
+    this.exec(`node scripts/sync-versions.js sync ${version}`);
+    // The root lockfile records the workspaces' versions too.
+    this.exec('npm install --package-lock-only --ignore-scripts --no-audit --no-fund', { cwd: this.repoRoot });
   }
 
-  /**
-   * Set specific version and sync
-   */
-  setVersion(version, message) {
-    console.log(`📌 Setting version to ${version}...`);
-    
-    const cmd = message 
-      ? `node scripts/sync-versions.js set ${version} "${message}"`
-      : `node scripts/sync-versions.js set ${version}`;
-    
-    this.exec(cmd);
-    
-    console.log('✅ Version set and synced');
+  dateChangelog(version) {
+    console.log('📝 Dating the changelog...');
+    const date = new Date().toISOString().slice(0, 10);
+    const changelog = fs.readFileSync(this.changelogPath, 'utf8');
+    fs.writeFileSync(this.changelogPath, changelog.replace(this.unreleasedHeading, `## ${version} (${date})`));
+    console.log(`✅ "## Unreleased" is now "## ${version} (${date})"`);
   }
 
-  /**
-   * Generate changelog
-   */
-  generateChangelog() {
-    console.log('📝 Generating changelog...');
-    
-    this.exec('npm run changelog:htwoo-core');
-    
-    console.log('✅ Changelog generated');
-  }
-
-  /**
-   * Build final packages (@n8d/htwoo-core and @n8d/htwoo-patterns)
-   */
-  buildPackage() {
-    console.log('🏗️  Building final packages...');
-    
+  buildPackages() {
+    console.log('🏗️  Building the packages...');
     this.exec('npm run build:package');
     this.exec('npm run build:patterns-package');
-    
-    console.log('✅ Packages built');
   }
 
-  /**
-   * Publish to npm
-   */
-  publishPackage(dryRun = false) {
-    console.log(dryRun ? '🧪 Running npm publish dry run...' : '📦 Publishing to npm...');
-    
-    const publishCmd = dryRun ? 'npm publish --dry-run' : 'npm publish';
-    
-    // Core first: htwoo-patterns peers on this exact htwoo-core version
-    this.exec(publishCmd, { cwd: this.corePackagePath });
-    this.exec(publishCmd, { cwd: this.patternsPackagePath });
-    
-    if (dryRun) {
-      console.log('✅ Dry run completed successfully');
-    } else {
-      console.log('🎉 Package published successfully');
+  buildAndPack(version) {
+    this.buildPackages();
+
+    const packDir = path.join(this.repoRoot, 'release-packs', version);
+    fs.rmSync(packDir, { recursive: true, force: true });
+    fs.mkdirSync(packDir, { recursive: true });
+
+    // npm pack runs each package's prepack check (versions in sync, the patterns package complete).
+    const pack = cwd => {
+      console.log(`🔄 Executing: npm pack in ${path.relative(this.repoRoot, cwd)}`);
+      const out = execSync(`npm pack --json --pack-destination "${packDir}"`, {
+        cwd,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'inherit']
+      });
+      const [info] = JSON.parse(out.slice(out.indexOf('[')));
+      console.log(`📦 ${info.filename}: ${info.entryCount} files`);
+      return path.join(packDir, info.filename);
+    };
+
+    const tarballs = [pack(this.corePackagePath), pack(this.patternsPackagePath)];
+    console.log(`✅ Packed into ${path.relative(this.repoRoot, packDir)}/`);
+    return tarballs;
+  }
+
+  commitAndTag(version, message) {
+    const tag = this.tagName(version);
+    console.log(`🏷️  Committing and tagging ${tag}...`);
+
+    // Only tracked files: the three package.json, the lockfile, CHANGELOG.md and the core package's README copy.
+    this.exec('git add -u', { cwd: this.repoRoot });
+    const untracked = this.read('git ls-files --others --exclude-standard');
+    if (untracked !== '') {
+      console.warn(`⚠️  Untracked files are left out of the release commit:\n${untracked}`);
+    }
+    this.exec(`git commit -m "chore(release): Release htwoo-core ${version}"`, { cwd: this.repoRoot });
+    this.exec(`git tag -a "${tag}" -m "${message || `Release htwoo-core v${version}`}"`, { cwd: this.repoRoot });
+    console.log(`✅ ${tag} is on ${this.read('git rev-parse --short HEAD')}`);
+    return tag;
+  }
+
+  publish(tarballs, dryRun) {
+    console.log(dryRun ? '🧪 npm publish dry run...' : '📦 Publishing to npm...');
+    // Core first: htwoo-patterns peers on this exact htwoo-core version.
+    for (const tarball of tarballs) {
+      this.exec(`npm publish "${tarball}"${dryRun ? ' --dry-run' : ''}`, { cwd: this.repoRoot });
     }
   }
 
-  /**
-   * Push changes to git
-   */
-  pushToGit() {
-    console.log('🚀 Pushing to git...');
-    
-    this.exec('git push origin main --follow-tags', { cwd: this.repoRoot });
-    
-    console.log('✅ Pushed to git');
+  push(tag, remote) {
+    console.log(`🚀 Pushing the release commit and ${tag} to ${remote}...`);
+    this.exec(`git push ${remote} HEAD:main`, { cwd: this.repoRoot });
+    this.exec(`git push ${remote} refs/tags/${tag}`, { cwd: this.repoRoot });
   }
 
-  /**
-   * Complete release workflow
-   */
   release(options) {
     try {
-      console.log('🚀 Starting htwoo-core release process...\n');
+      const version = this.nextVersion(options);
+      console.log(`🚀 Releasing htwoo-core ${this.currentVersion()} → ${version}${options.dryRun ? ' (dry run)' : ''}\n`);
 
-      // 1. Check prerequisites
-      this.checkPrerequisites(options.skipGitCheck);
-
-      // 2. Run tests
+      this.checkPrerequisites(version, options.skipGitCheck);
       if (!options.skipTests) {
         this.runTests();
       }
+      this.setVersion(version);
+      this.dateChangelog(version);
+      const tarballs = this.buildAndPack(version);
+      const tag = this.commitAndTag(version, options.message);
 
-      // 3. Version management
-      if (options.version) {
-        this.setVersion(options.version, options.message);
-      } else if (options.bump) {
-        this.bumpVersion(options.bump, options.message);
-      } else {
-        throw new Error('Must specify either --version or --bump');
-      }
-
-      // 4. Generate changelog
-      if (!options.skipChangelog) {
-        this.generateChangelog();
-      }
-
-      // 5. Build package
-      this.buildPackage();
-
-      // 6. Publish (or dry run)
       if (options.dryRun) {
-        this.publishPackage(true);
-      } else if (!options.skipPublish) {
-        this.publishPackage(false);
+        this.publish(tarballs, true);
+        console.log(`\n✅ Dry run done. Nothing was published or pushed.`);
+        console.log(`ℹ️  The release commit and ${tag} are local. To undo: git tag -d ${tag} && git reset --hard HEAD~1`);
+        return;
       }
 
-      // 7. Push to git
-      if (!options.skipGit && !options.dryRun) {
-        this.pushToGit();
+      if (!options.skipPublish) {
+        this.publish(tarballs, false);
       }
-
-      console.log('\n🎉 Release process completed successfully!');
-      
-      if (options.dryRun) {
-        console.log('ℹ️  This was a dry run. No actual publishing occurred.');
+      if (!options.skipGit) {
+        this.push(tag, options.remote);
       }
-
+      console.log('\n🎉 Release done.');
     } catch (error) {
-      console.error('\n❌ Release process failed:', error.message);
+      console.error('\n❌ Release failed:', error.message);
       process.exit(1);
     }
   }
 }
 
-// CLI Interface
 const releaseManager = new HtwooReleaseManager();
 
-const argv = yargs(process.argv.slice(2))
+yargs(process.argv.slice(2))
   .usage('Usage: $0 <command> [options]')
-  .command('release', 'Complete release workflow', {
+  .version(false)
+  .command('release', 'Version, changelog, pack, commit, tag, publish and push', {
     bump: {
       describe: 'Version bump type',
       choices: ['patch', 'minor', 'major'],
       conflicts: 'version'
     },
     version: {
-      describe: 'Specific version to set (e.g., 2.9.0)',
+      describe: 'Specific version to set (e.g., 2.10.0)',
       type: 'string',
       conflicts: 'bump'
     },
     message: {
       alias: 'm',
-      describe: 'Release message',
+      describe: 'Tag message',
       type: 'string'
     },
+    remote: {
+      describe: 'Git remote to push the release commit and tag to',
+      type: 'string',
+      default: 'origin'
+    },
     'dry-run': {
-      describe: 'Run everything except actual publishing',
+      describe: 'Version, changelog, pack, commit and tag locally; npm publish --dry-run; push nothing',
       type: 'boolean',
       default: false
     },
     'skip-tests': {
-      describe: 'Skip running tests',
-      type: 'boolean',
-      default: false
-    },
-    'skip-changelog': {
-      describe: 'Skip changelog generation',
+      describe: 'Skip the tests',
       type: 'boolean',
       default: false
     },
     'skip-publish': {
-      describe: 'Skip npm publishing',
+      describe: 'Skip npm publish',
       type: 'boolean',
       default: false
     },
@@ -279,11 +267,11 @@ const argv = yargs(process.argv.slice(2))
       default: false
     },
     'skip-git-check': {
-      describe: 'Skip git status check',
+      describe: 'Skip the clean working tree check',
       type: 'boolean',
       default: false
     }
-  }, (argv) => {
+  }, argv => {
     releaseManager.release(argv);
   })
   .command('check', 'Check prerequisites only', {}, () => {
@@ -298,26 +286,23 @@ const argv = yargs(process.argv.slice(2))
   .command('test', 'Run tests only', {}, () => {
     try {
       releaseManager.runTests();
-      console.log('✅ All tests passed');
     } catch (error) {
       console.error('❌ Tests failed:', error.message);
       process.exit(1);
     }
   })
-  .command('build', 'Build package only', {}, () => {
+  .command('build', 'Build both packages only', {}, () => {
     try {
-      releaseManager.buildPackage();
-      console.log('✅ Package built successfully');
+      releaseManager.buildPackages();
     } catch (error) {
       console.error('❌ Build failed:', error.message);
       process.exit(1);
     }
   })
   .demandCommand(1, 'You must specify a command')
-  .example('$0 release --bump patch', 'Release a patch version')
-  .example('$0 release --bump minor -m "feat: new components"', 'Release a minor version with message')
-  .example('$0 release --version 3.0.0 -m "major: breaking changes"', 'Release specific version')
-  .example('$0 release --bump patch --dry-run', 'Test release process without publishing')
+  .example('$0 release --bump minor --dry-run', 'Rehearse a minor release without publishing or pushing')
+  .example('$0 release --bump minor', 'Release a minor version')
+  .example('$0 release --version 3.0.0', 'Release a specific version')
   .example('$0 check', 'Check if ready for release')
   .help()
   .alias('h', 'help')

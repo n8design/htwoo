@@ -80,7 +80,7 @@
     "htwoo-release:patch": "node ./scripts/release.js release --bump patch",
     "htwoo-release:minor": "node ./scripts/release.js release --bump minor",
     "htwoo-release:major": "node ./scripts/release.js release --bump major",
-    "htwoo-release:dry-run": "node ./scripts/release.js release --bump patch --dry-run",
+    "htwoo-release:dry-run": "node ./scripts/release.js release --dry-run",
     "htwoo-release:check": "node ./scripts/release.js check",
     "htwoo-release:test": "node ./scripts/release.js test",
     "htwoo-release:build": "node ./scripts/release.js build",

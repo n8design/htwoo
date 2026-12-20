@@ -136,3 +136,6 @@ temp-*.html
 *-graph.html
 # Build output
 static/
+
+# Tarballs packed by htwoo-core/scripts/release.js
+/release-packs/
