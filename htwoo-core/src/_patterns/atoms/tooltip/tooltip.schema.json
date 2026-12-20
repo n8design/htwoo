@@ -13,6 +13,9 @@
         },
         "content": {
           "type": "string"
+        },
+        "descRef": {
+          "type": "string"
         }
       }
     }
