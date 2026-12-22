@@ -19,6 +19,6 @@
   },
   "devDependencies": {
     "@n8d/htwoo-theme": "file:theme",
-    "pattern-dump": "1.1.2"
+    "pattern-dump": "1.1.3"
   }
 }
