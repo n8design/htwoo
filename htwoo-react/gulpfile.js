@@ -14,10 +14,6 @@ const ts = require("gulp-typescript"),
   sourcemaps = require("gulp-sourcemaps"),
   rimraf = require("rimraf")
 
-/** Browser Sync Configuration */
-const browserSync = require("browser-sync");
-const server = browserSync.create();
-
 /** base path definitions */
 const tsSrc = "./src/**/*.ts*",
   outDir = "./lib/";
@@ -98,16 +94,6 @@ const storybook = (cb) => {
 };
 
 /** WATCH: watch for ts{x} and sass */
-// const watchSource = (cb) => {
-//   // watching typescript
-//   watch("./src/**/*.{ts,tsx,mdx}", tsCompile.on(
-//     "change",
-//     () => {
-//       server.reload();
-//     }
-//   ));
-// };
-
 const watchSource = (cb) => {
   // watching typescript
   watch("./src/**/*.{ts,tsx,mdx}", tsCompile);
