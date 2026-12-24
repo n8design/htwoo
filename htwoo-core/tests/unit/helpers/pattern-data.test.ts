@@ -19,10 +19,16 @@ const dataJson = jsonFiles(path.join(src, '_data'));
 
 // `_name.json` is Pattern Lab folder data, not pattern data. `-card-footer.json` is a known misnamed
 // file: renaming it would add default data to every card-footer include, so it is left for review.
+// `name.schema.json` describes a template's data; it is not data itself.
 const knownWithoutTemplate = new Set(['_patterns/molecules/cards-elements/-card-footer.json']);
 const templateData = patternJson
   .map(relative)
-  .filter(file => !path.basename(file).startsWith('_') && !knownWithoutTemplate.has(file));
+  .filter(
+    file =>
+      !path.basename(file).startsWith('_') &&
+      !file.endsWith('.schema.json') &&
+      !knownWithoutTemplate.has(file)
+  );
 
 // Invalid data is dropped silently by the tools that read it, so the pattern renders without its data
 describe('pattern and global data', () => {
