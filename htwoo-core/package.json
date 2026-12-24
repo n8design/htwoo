@@ -138,7 +138,7 @@
     "postcss": "^8.5.6",
     "rollup": "^4.53.3",
     "sass": "^1.94.2",
-    "serve-static": "^2.2.0",
+    "serve-static": "^2.2.1",
     "shx": "^0.4.0",
     "sitemap": "^9.0.0",
     "typescript": "^5.9.3",
