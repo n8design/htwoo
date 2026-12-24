@@ -73,7 +73,7 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
+    "@testing-library/dom": "^10.4.2",
     "@types/jsdom": "^21.1.1",
     "@types/node": "^24.10.1",
     "@typescript-eslint/eslint-plugin": "^5.48.2",
