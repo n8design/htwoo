@@ -116,15 +116,15 @@
     "@pattern-lab/core": "^6.1.0",
     "@pattern-lab/engine-handlebars": "^6.1.0",
     "@pattern-lab/uikit-workshop": "^6.1.0",
-    "caniuse-lite": "^1.0.30001757",
+    "caniuse-lite": "^1.0.30001835",
     "standard-version": "^9.5.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.11.0",
-    "@n8d/ice-build": "^0.7.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@n8d/ice-build": "^0.10.4",
     "@n8d/ice-hotreloader": "^0.1.0",
-    "@playwright/test": "^1.57.0",
-    "@rollup/plugin-json": "^6.1.0",
+    "@playwright/test": "^1.66.1",
+    "@rollup/plugin-json": "^6.2.0",
     "@rollup/plugin-terser": "^1.1.0",
     "@vitest/ui": "^4.1.12",
     "autoprefixer": "^10.4.22",
@@ -138,11 +138,11 @@
     "postcss": "^8.5.6",
     "rollup": "^4.53.3",
     "sass": "^1.94.2",
-    "serve-static": "^2.2.0",
+    "serve-static": "^2.2.1",
     "shx": "^0.4.0",
     "sitemap": "^9.0.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
-    "yargs": "^18.0.0"
+    "yargs": "^18.2.1"
   }
 }
