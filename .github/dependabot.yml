@@ -1,20 +1,57 @@
-# Version updates for the website (security updates are configured in the repository settings).
+# Security updates come as they are published, one pull request each. They are switched on in the repository
+# settings and need nothing here; no group below applies to them.
+#
+# Everything else is a version update, checked once a month and grouped: one pull request for the minor and patch
+# updates and one for the major updates, per directory.
 version: 2
 updates:
-  # Pattern Dump, pinned at an exact version in website/package.json.
+  # The root workspace: htwoo-core, htwoo-react, packages/htwoo-core and tools/*, from the root lockfile.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      root-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      root-major:
+        applies-to: version-updates
+        update-types: [major]
+    commit-message:
+      prefix: "build(deps)"
+
+  # The website. Pattern Dump is pinned at an exact version in website/package.json.
   - package-ecosystem: npm
     directory: /website
     schedule:
-      interval: weekly
-    allow:
-      - dependency-name: pattern-dump
+      interval: monthly
+    groups:
+      website-minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      website-major:
+        applies-to: version-updates
+        update-types: [major]
     commit-message:
       prefix: "chore(deps)"
-  # The theme pin (website/theme): a pull request when n8design/htwoo-theme main moves. It is still the hand pin
-  # bump: a person merges it, with a merge commit.
+
+  # The theme pin (website/theme): a pull request when n8design/htwoo-theme main moves. A person merges it, with a
+  # merge commit.
   - package-ecosystem: gitsubmodule
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     commit-message:
       prefix: "chore(deps)"
+
+  # The actions the workflows use.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci(deps)"
