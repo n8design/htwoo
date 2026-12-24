@@ -139,3 +139,6 @@ static/
 
 # Tarballs packed by htwoo-core/scripts/release.js
 /release-packs/
+# The packages install from the root lockfile; a lockfile of their own is never read.
+packages/htwoo-core/package-lock.json
+packages/htwoo-patterns/package-lock.json
