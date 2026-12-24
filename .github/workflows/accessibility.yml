@@ -5,11 +5,17 @@ on:
     branches: [ main, develop ]
     paths:
       - 'htwoo-core/**'
+      # The root lockfile installs htwoo-core's build and test tools.
+      - 'package.json'
+      - 'package-lock.json'
       - '.github/workflows/accessibility.yml'
   pull_request:
     branches: [ main, develop ]
     paths:
       - 'htwoo-core/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/accessibility.yml'
   workflow_dispatch:
     inputs:
       test_type:
