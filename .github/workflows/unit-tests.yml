@@ -1,0 +1,45 @@
+# Runs htwoo-core's unit tests (vitest): pattern data, schemas, helpers and scripts.
+name: Unit tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "htwoo-core/**"
+      # The root lockfile installs vitest and the other test tools.
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/unit-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "htwoo-core/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/unit-tests.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: unit-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  htwoo-core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install the workspace
+        run: npm ci --no-audit --no-fund
+
+      - name: Run the unit tests
+        run: npm run test:unit -w htwoo-core
