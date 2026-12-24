@@ -126,7 +126,7 @@
     "@playwright/test": "^1.57.0",
     "@rollup/plugin-json": "^6.1.0",
     "@rollup/plugin-terser": "^1.1.0",
-    "@vitest/ui": "^4.0.14",
+    "@vitest/ui": "^4.1.12",
     "autoprefixer": "^10.4.22",
     "axe-html-reporter": "^2.2.11",
     "conventional-changelog-cli": "^5.0.0",
@@ -142,7 +142,7 @@
     "shx": "^0.4.0",
     "sitemap": "^9.0.0",
     "typescript": "^5.9.3",
-    "vitest": "^4.0.14",
+    "vitest": "^4.1.12",
     "yargs": "^18.0.0"
   }
 }
