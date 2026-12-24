@@ -11,6 +11,9 @@ on:
       - "website/**"
       # The site publishes htwoo-core's workbench at /htwoo-core/.
       - "htwoo-core/**"
+      # The root lockfile installs the tools that build htwoo-core's workbench.
+      - "package.json"
+      - "package-lock.json"
       - ".gitmodules"
       - ".github/workflows/website-pr.yml"
 
