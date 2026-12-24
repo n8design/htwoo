@@ -1,4 +1,4 @@
-import { terser } from 'rollup-plugin-terser';
+import terser from '@rollup/plugin-terser';
 
 // Bundles the ES modules that `tsc -p tsconfig.package.json` compiles from src/ts into lib/js.
 const libJs = '../packages/htwoo-core/lib/js';
