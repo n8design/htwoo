@@ -8,7 +8,7 @@
  *
  * The package check fails when the package is not a complete copy of the sources (every copied folder must
  * contain exactly the source files, minus the excludes; _data and images must not be empty) or when two
- * templates or data files share a pattern handle.
+ * templates or data files share a pattern handle, or when CHANGELOG.md (copied from htwoo-core) is missing.
  *
  * The package folders are wiped first, so nothing from an earlier build can leak into a release.
  */
@@ -200,7 +200,9 @@ function reportCompleteness(pkgRoot) {
 }
 
 function checkPackage(pkgRoot) {
-  const complete = reportCompleteness(pkgRoot);
+  const hasChangelog = fs.existsSync(path.join(pkgRoot, 'CHANGELOG.md'));
+  if (!hasChangelog) console.error('❌ CHANGELOG.md is missing: build the package with build:patterns-package');
+  const complete = reportCompleteness(pkgRoot) && hasChangelog;
   const patternsDir = path.join(pkgRoot, '_patterns');
   const noCollisions = fs.existsSync(patternsDir) && reportCollisions(patternsDir);
   return complete && noCollisions;
@@ -219,6 +221,8 @@ function build() {
   for (const { index, legacy: name } of legacy) fs.copyFileSync(path.join(patternsDir, index), path.join(patternsDir, name));
   console.log(`📦 ${legacy.length} folder docs also written under their Pattern Lab names (deprecated)`);
   fs.copyFileSync(path.join(projectRoot, 'LICENSE'), path.join(packageRoot, 'LICENSE'));
+  // The release script dates the changelog before it builds, so the copy carries the release's heading.
+  fs.copyFileSync(path.join(projectRoot, 'CHANGELOG.md'), path.join(packageRoot, 'CHANGELOG.md'));
   return checkPackage(packageRoot);
 }
 
