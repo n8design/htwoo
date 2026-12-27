@@ -33,7 +33,7 @@ A complete getting stared guide plus full documentation on all the ReactJS compo
 
 ## Concepts
 
-The hTWOo style guide, documentation and building platform is based on [patternlab.io](https://patternlab.io/). To allow the most flexible implementation of designs and design patterns, it follows the [Atomic Design Methodology](https://bradfrost.com/blog/post/atomic-web-design/) coined by Brad Frost around 2012 / 2013.
+hTWOo's style guide and its website, [htwoo.io](https://htwoo.io/), run on [Pattern Dump](https://pattern-dump.design/). To allow the most flexible implementation of designs and design patterns, hTWOo follows the [Atomic Design Methodology](https://bradfrost.com/blog/post/atomic-web-design/) coined by Brad Frost around 2012 / 2013.
 
 > We're tasked with making interfaces for more users in more contexts using more browsers on more devices with more screen sizes and more capabilities than ever before. That's a daunting task indeed. Thankfully, design systems are here to help. - [Brad Frost](https://atomicdesign.bradfrost.com/)
 

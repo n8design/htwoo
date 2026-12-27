@@ -1,6 +1,6 @@
 ## Unreleased
 
-hTWOo Core's own style guide and htwoo.io's `/htwoo-core/` now run on Pattern Dump. The CSS is unchanged; the patterns package gains JSON schemas for its data and deprecates its Pattern Lab tools.
+hTWOo Core's own style guide and htwoo.io's [`/htwoo-core/`](https://htwoo.io/htwoo-core/) now run on [Pattern Dump](https://pattern-dump.design/). The CSS is unchanged; the patterns package gains JSON schemas for its data and deprecates its Pattern Lab tools.
 
 
 ### @n8d/htwoo-core
@@ -22,7 +22,7 @@ hTWOo Core's own style guide and htwoo.io's `/htwoo-core/` now run on Pattern Du
 
 #### Upgrading
 
-* **Pattern Dump sites set `compat: "pattern-lab-handlebars"`** on the package entry, so the patterns render by Pattern Lab's Handlebars rules. Use `exclude` on the same entry instead of `htwoo-toggle-patterns`; see the README.
+* **Pattern Dump sites set [`compat: "pattern-lab-handlebars"`](https://pattern-dump.design/reference/configuration/#data-and-helpers)** in their config, so the patterns render by Pattern Lab's Handlebars rules. Use `exclude` on the package entry instead of `htwoo-toggle-patterns`; see [the README](https://github.com/n8design/htwoo/blob/main/packages/htwoo-patterns/README.md#using-with-pattern-dump).
 
 #### Added
 
