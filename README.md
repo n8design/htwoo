@@ -10,7 +10,7 @@ HTWOO UI is an open source alternative for Microsoft's Fluent UI Web Design syst
 
 ## HTWOO-Core
 
-You will find a complete list of assets in the [Style Guide](https://htwoo.io/htwoo-core/?p=all).
+You will find a complete list of assets in the [Style Guide](https://htwoo.io/htwoo-core/?p=all). What changed in each release is in the [change log](https://github.com/n8design/htwoo/blob/main/htwoo-core/CHANGELOG.md), which the npm packages also carry as `CHANGELOG.md`.
 
 ### How To Use HTWOO-CORE
 

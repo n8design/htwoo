@@ -13,7 +13,8 @@
     "images",
     "lib",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "build": "npm --prefix ../../htwoo-core run build:patterns-package",
@@ -44,7 +45,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/n8design/htwoo.git"
+    "url": "git+https://github.com/n8design/htwoo.git",
+    "directory": "packages/htwoo-patterns"
   },
   "keywords": [
     "hTWOo",

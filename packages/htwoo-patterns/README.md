@@ -135,6 +135,7 @@ Versions are kept in sync with `htwoo-core/scripts/sync-versions.js`.
 - [Documentation](https://lab.n8d.studio/htwoo/)
 - [GitHub Repository](https://github.com/n8design/htwoo)
 - [npm Package](https://www.npmjs.com/package/@n8d/htwoo-patterns)
+- [Change log](https://github.com/n8design/htwoo/blob/main/htwoo-core/CHANGELOG.md), also in this package as `CHANGELOG.md`
 - [Issue Tracker](https://github.com/n8design/htwoo/issues)
 
 ## License
