@@ -104,6 +104,8 @@ class HtwooReleaseManager {
   runTests() {
     console.log('🧪 Running tests...');
     this.exec('npm run build:package');
+    // The patterns package's test checks the built package, so build it first.
+    this.exec('npm run build:patterns-package');
     this.exec('npm test', { cwd: this.corePackagePath });
     this.exec('npm test', { cwd: this.patternsPackagePath });
     console.log('✅ All tests passed');
