@@ -1,6 +1,6 @@
 # @n8d/htwoo-patterns
 
-Pattern library for the [hTWOo design system](https://lab.n8d.studio/htwoo/). This package contains the Handlebars templates, data files, Handlebars helpers and images from htwoo-core, for use in style guide tools such as Pattern Lab and Pattern Dump.
+Pattern library for the [hTWOo design system](https://htwoo.io/). This package contains the Handlebars templates, data files, Handlebars helpers and images from htwoo-core, for use in style guide tools such as Pattern Lab and Pattern Dump.
 
 ## Overview
 
@@ -81,7 +81,7 @@ For a ready-made Pattern Lab setup (Ice Build, hot reload, plugins) see [`@n8d/h
 {{> molecules-card }}
 ```
 
-Refer to the [hTWOo documentation](https://lab.n8d.studio/htwoo/) for detailed pattern usage.
+Refer to the [hTWOo style guide](https://htwoo.io/htwoo-core/) for detailed pattern usage.
 
 ### Toggling Pattern Visibility (deprecated)
 
@@ -132,7 +132,7 @@ Versions are kept in sync with `htwoo-core/scripts/sync-versions.js`.
 
 ## Links
 
-- [Documentation](https://lab.n8d.studio/htwoo/)
+- [Documentation](https://htwoo.io/)
 - [GitHub Repository](https://github.com/n8design/htwoo)
 - [npm Package](https://www.npmjs.com/package/@n8d/htwoo-patterns)
 - [Change log](https://github.com/n8design/htwoo/blob/main/htwoo-core/CHANGELOG.md), also in this package as `CHANGELOG.md`
